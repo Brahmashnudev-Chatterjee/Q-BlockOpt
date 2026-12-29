@@ -11,8 +11,22 @@
 - **Phase 2 (G2):** Layer 2 rollup-inspired batching & lossless `zlib` compression (audited + adversarial test).
 - **Phase 3 (G3 / G2_G3):** Dependency-aware parallel execution (v2 corrected + manifest check).
 - **Phase 4 (G4 / G5):** Discrete-event P2P network communication optimisation (`N0–N4`), integrated 6-group comparison (`G1–G5`), and causal ML observation-window feature logging (v2 corrected with exact payload sizing and Pareto frontier analysis).
-- **Phase 5 (Datasets):** Stratified reproducible ML dataset generation (Dataset A congestion prediction & Dataset B configuration action-outcome), causal feature engineering, train-only quantile labelling, anti-leakage audit, classical & 6-qubit quantum angle preprocessing, SHA-256 dataset registry. **No ML/QML models trained yet.**
-- **Phases 6–7:** Classical ML baselines, 6-qubit VQC & QSVM, adaptive controller (*Planned*).
+- **Phase 5–6A (Datasets & Audit):** Stratified reproducible ML datasets, audit, `pilot_v2_indep` independent seed namespace (`20000+`), dev-calibrated Dataset B v2 surrogate propagation, operational SLA labels, `ood_multiclass`, and nested frozen training subsets.
+- **Phase 6B (Classical ML Development):** 2 reference baselines (`dummy_majority`, `causal_persistence`) + 6 principal classical models (`logistic_regression`, `decision_tree`, `random_forest`, `svm_rbf`, `gradient_boosting`, `mlp_32_16`) evaluated with 5-fold `StratifiedGroupKFold` CV and validation split ONLY. **Reserved test sets untouched; ZERO quantum models trained.**
+- **Phases 6C–7:** Hyperparameter tuning, 18-feature ablation, 6-qubit VQC & QSVM, adaptive controller (*Planned*).
+
+## Key Phase 6B Commands (Windows, `.venv\Scripts\python.exe`)
+
+```powershell
+cd C:\Users\User\.gemini\antigravity\scratch\Q-BlockOpt
+
+.\.venv\Scripts\python.exe main.py train-classical --quick
+.\.venv\Scripts\python.exe main.py train-classical --config config/phase6.yaml
+.\.venv\Scripts\python.exe main.py benchmark-classical --development
+.\.venv\Scripts\python.exe main.py validate --phase 6b
+.\.venv\Scripts\python.exe -m streamlit run dashboard.py
+.\.venv\Scripts\python.exe -m pytest -v --cov=classical_ml --cov-report=term-missing
+```
 
 ## Key Phase 5 Commands (Windows, `.venv\Scripts\python.exe`)
 

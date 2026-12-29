@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-29T10:05:47.107113+00:00",
+  "original_dataset_b_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\datasets\\processed\\phase5\\action_outcome_dataset.csv",
+  "original_dataset_b_sha256": "77e0e3c3553379c71ad40955886a192b0e4ad26b93258d24970797dacdf16e3c",
+  "original_dataset_b_preserved_unmodified": true,
+  "corrected_dataset_b_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\surrogate_calibrated\\action_outcome_dataset_v2.csv",
+  "corrected_dataset_b_sha256": "d46afc1d934a9d8c9a653d39d4b1c62637af435f31ea6b62b7598f4ed9465d02",
+  "rows": 30240,
+  "exact_unrounded_dev_multipliers": {
+    "tps_scale": 0.9849969933188185,
+    "prop_scale": 1.865941392452466,
+    "traffic_scale": 11.212932161502145,
+    "note": "Computed directly from val_split=='dev' rows of results/phase6/audit/surrogate_validation.csv (8 runs). Never used holdout or reserved test rows.",
+    "difference_from_earlier_prose_note": "Earlier Phase 6A prose draft cited tps_scale=1.0142 from an initial run; exact stored validation CSV gives tps_scale=0.985, prop_scale=1.8659, traffic_scale=11.2129 (full float64 precision applied)."
+  },
+  "affected_dependent_values_recomputed": [
+    "outcome_tps",
+    "outcome_latency_ms (propagation component network_latency_ms only)",
+    "outcome_traffic_bytes",
+    "objective_score",
+    "is_pareto_optimal"
+  ],
+  "unaffected_datasets": {
+    "congestion_dataset_a": "Unaffected: Dataset A uses raw window observations from simulate_scenario_windows(), NOT counterfactual_runner()'s hop_factor traffic equation or action outcome scores."
+  },
+  "pareto_comparison": {
+    "original_pareto_rows": 15153,
+    "v2_pareto_rows": 15153,
+    "pareto_rows_changed": 0
+  },
+  "holdout_validation_sample_size": 6,
+  "remaining_holdout_error_note": "Holdout sample size is small (n=6 real simulator executions, 8 dev). After dev-only recalibration, remaining holdout MAPE is ~12.8% (TPS), ~21.7% (propagation latency), and ~7.6% (traffic/unit). Propagation latency retains moderate error due to unmodelled SimPy queuing jitter.",
+  "reserved_test_partitions_verified_untouched": {
+    "test": true,
+    "ood_test": true,
+    "ood_multiclass": true
+  }
+}

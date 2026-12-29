@@ -1,0 +1,91 @@
+# Q-BlockOpt — Phase 6B: Classical Machine Learning Development Configuration
+# HARD CONSTRAINTS:
+#   - Classical ML ONLY (zero quantum models trained in Phase 6B)
+#   - TRAIN and VAL partitions ONLY (test, ood_test, ood_multiclass RESERVED)
+#   - Default reference configurations (no extensive hyperparameter tuning until Phase 6C)
+
+experiment:
+  name: "Q-BlockOpt_Phase6B_Classical_ML"
+  version: "1.0"
+  random_state: 42
+  n_cv_splits: 5
+  primary_metric: "macro_f1"
+  secondary_metric: "high_recall"
+  max_cpu_threads: 4          # 4-core Windows host; avoid oversubscription
+  rf_n_jobs: 2                # Bounded parallelism for RandomForest
+
+features:
+  primary_6:
+    - "transaction_arrival_rate"
+    - "mempool_size"
+    - "network_latency_ms"
+    - "conflict_ratio"
+    - "cpu_utilisation"
+    - "bandwidth_utilisation"
+  class_order: ["low", "moderate", "high"]
+
+data:
+  congestion_csv: "datasets/processed/phase5/congestion_dataset.csv"
+  action_outcome_csv: "datasets/processed/phase5/action_outcome_dataset.csv"
+  scenarios_csv: "datasets/simulation/phase5/scenarios.csv"
+  allowed_splits: ["train", "val"]
+  reserved_splits: ["test", "ood_test", "ood_multiclass"]
+  target_col_primary: "future_congestion_level"
+  target_col_operational: "operational_congestion_level"
+  group_col: "scenario_id"
+
+models:
+  logistic_regression:
+    C: 1.0
+    solver: "lbfgs"
+    max_iter: 2000
+    random_state: 42
+  decision_tree:
+    criterion: "gini"
+    max_depth: null
+    min_samples_split: 2
+    min_samples_leaf: 1
+    random_state: 42
+  random_forest:
+    n_estimators: 100
+    max_features: "sqrt"
+    random_state: 42
+    n_jobs: 2
+  svm:
+    kernel: "rbf"
+    C: 1.0
+    gamma: "scale"
+    probability: false
+    random_state: 42
+  gradient_boosting:
+    n_estimators: 100
+    learning_rate: 0.1
+    max_depth: 3
+    random_state: 42
+  mlp:
+    hidden_layer_sizes: [32, 16]
+    activation: "relu"
+    solver: "adam"
+    alpha: 0.0001
+    learning_rate_init: 0.001
+    max_iter: 500
+    early_stopping: false
+    random_state: 42
+
+benchmark:
+  warmup_calls: 5
+  single_inference_repeats: 100
+  batch_inference_repeats: 20
+
+paths:
+  results_dir: "results/phase6"
+  models_dir: "models/classical/development"
+  audit_dir: "results/phase6/audit"
+  raw_dir: "results/phase6/raw"
+  aggregated_dir: "results/phase6/aggregated"
+  figures_dir: "results/phase6/figures"
+  reports_dir: "results/phase6/reports"
+  predictions_dir: "results/phase6/predictions"
+  manifests_dir: "results/phase6/manifests"
+  logs_dir: "results/phase6/logs"
+  checkpoints_dir: "results/phase6/checkpoints"

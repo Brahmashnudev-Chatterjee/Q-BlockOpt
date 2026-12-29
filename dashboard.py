@@ -22,6 +22,7 @@ P2_DIR = PROJECT_ROOT / "results" / "phase2"
 P3_DIR = PROJECT_ROOT / "results" / "phase3"
 P4_DIR = PROJECT_ROOT / "results" / "phase4"
 P5_DIR = PROJECT_ROOT / "results" / "phase5"
+P6_DIR = PROJECT_ROOT / "results" / "phase6"
 P5_PROC_DIR = PROJECT_ROOT / "datasets" / "processed" / "phase5"
 ML_WIN_PATH = PROJECT_ROOT / "datasets" / "simulation" / "phase4" / "ml_observation_windows.csv"
 
@@ -45,18 +46,19 @@ def _page_overview() -> None:
     st.title("Q-BlockOpt | Blockchain Research Laboratory")
     st.caption("Quantum Machine Learning-Based Optimisation of Blockchain Transaction Processing.")
     c1, c2, c3, c4 = st.columns(4)
-    c1.markdown(_kpi("Completed Phases", "0–5", "G1–G5 + Phase 5 datasets"), unsafe_allow_html=True)
-    c2.markdown(_kpi("Network Protocols", "N0–N4", "SimPy P2P overlay"), unsafe_allow_html=True)
-    c3.markdown(_kpi("ML Datasets", "Ready", "Congestion + Action-Outcome"), unsafe_allow_html=True)
-    c4.markdown(_kpi("Phases 6–7", "Planned", "No ML/QML trained yet"), unsafe_allow_html=True)
+    c1.markdown(_kpi("Completed Phases", "0–6B", "G1–G5 + Classical ML Dev"), unsafe_allow_html=True)
+    c2.markdown(_kpi("Classical Models", "8", "2 baselines + 6 principal"), unsafe_allow_html=True)
+    c3.markdown(_kpi("Reserved Tests", "Locked", "Not evaluated in Phase 6B"), unsafe_allow_html=True)
+    c4.markdown(_kpi("Quantum ML", "Planned", "Phase 6C/7 — NONE trained"), unsafe_allow_html=True)
     st.dataframe(pd.DataFrame([
         {"Phase": "0", "Scope": "Python 3.11 + PennyLane + Qiskit + SimPy + NX", "Status": "Completed"},
         {"Phase": "1 (G1)", "Scope": "Sequential Blockchain Baseline", "Status": "Completed (v2)"},
         {"Phase": "2 (G2)", "Scope": "Layer 2 Rollup-Inspired Batching & Compression", "Status": "Completed (audited)"},
         {"Phase": "3 (G3/G2_G3)", "Scope": "Dependency-Aware Parallel Execution", "Status": "Completed (v2)"},
         {"Phase": "4 (G4/G5)", "Scope": "P2P Network Communication & Combined Stack", "Status": "Completed (v2)"},
-        {"Phase": "5 (Datasets)", "Scope": "ML Dataset Generation, Labelling & Preprocessing", "Status": "Active"},
-        {"Phase": "6–7", "Scope": "Classical ML, 6-Qubit VQC/QSVM, Adaptive Controller", "Status": "Planned"},
+        {"Phase": "5–6A (Datasets)", "Scope": "ML Dataset Generation, Audit & Surrogate Calibration", "Status": "Completed (v2)"},
+        {"Phase": "6B (Classical ML)", "Scope": "6 Classical Models + 2 Baselines (Val Only)", "Status": "Active"},
+        {"Phase": "6C–7 (QML)", "Scope": "Tuning, 6-Qubit VQC/QSVM, Adaptive Controller", "Status": "Planned"},
     ]), use_container_width=True, hide_index=True)
 
 
@@ -280,10 +282,97 @@ def _page_phase5_pareto() -> None:
     )
 
 
+def _page_phase6_classical_lab() -> None:
+    st.header("Phase 6 Classical ML Laboratory (Development / Validation ONLY)")
+    st.info("Displays **development validation** metrics only (`train=6,832`, `val=1,464`). Reserved final test sets are locked. **Zero quantum models trained.**")
+    comp_p = P6_DIR / "aggregated" / "model_comparison.csv"
+    if not comp_p.exists():
+        st.warning("Run `python main.py train-classical --config config/phase6.yaml` first.")
+        return
+    df = pd.read_csv(comp_p)
+    best = df.iloc[0]
+    c1, c2, c3, c4 = st.columns(4)
+    c1.markdown(_kpi("Best Val Model", str(best["model"]), "Primary: Macro F1"), unsafe_allow_html=True)
+    c2.markdown(_kpi("Val Macro F1", f"{best['macro_f1']:.4f}", "Development split"), unsafe_allow_html=True)
+    c3.markdown(_kpi("High Recall", f"{best['high_recall']:.4f}", "Secondary metric"), unsafe_allow_html=True)
+    c4.markdown(_kpi("Balanced Acc", f"{best['balanced_accuracy']:.4f}", "3 congestion classes"), unsafe_allow_html=True)
+    st.dataframe(df, use_container_width=True, hide_index=True)
+    st.download_button("Export Model Comparison CSV", df.to_csv(index=False).encode("utf-8"), "model_comparison.csv", "text/csv")
+
+
+def _page_phase6_comparison() -> None:
+    st.header("Development Model Comparison (Validation Split)")
+    comp_p = P6_DIR / "aggregated" / "model_comparison.csv"
+    cv_p = P6_DIR / "raw" / "grouped_cv_results.csv"
+    if not comp_p.exists():
+        st.warning("No Phase 6B results found.")
+        return
+    df = pd.read_csv(comp_p)
+    metric = st.selectbox("Metric", ["macro_f1", "accuracy", "balanced_accuracy", "high_recall", "mcc", "weighted_f1"])
+    st.plotly_chart(px.bar(df, x="model", y=metric, color=metric, color_continuous_scale="Tealgrn", title=f"Validation {metric} (Not Final Test)", template="plotly_dark"), use_container_width=True)
+    if cv_p.exists():
+        cv_df = pd.read_csv(cv_p)
+        st.plotly_chart(px.box(cv_df, x="model", y="macro_f1", points="all", title="5-Fold StratifiedGroupKFold Macro F1 (Scenario-Disjoint)", template="plotly_dark", color_discrete_sequence=["#9D4EDD"]), use_container_width=True)
+
+
+def _page_phase6_cm() -> None:
+    st.header("Validation Confusion Matrix Explorer (Development Split)")
+    pred_p = P6_DIR / "predictions" / "validation_predictions.csv"
+    if not pred_p.exists():
+        st.warning("No validation_predictions.csv found.")
+        return
+    preds = pd.read_csv(pred_p)
+    mchoice = st.selectbox("Model", sorted(preds["model"].unique()))
+    sub = preds[preds["model"] == mchoice]
+    order = ["low", "moderate", "high"]
+    cm = pd.crosstab(pd.Categorical(sub["y_true"], categories=order, ordered=True), pd.Categorical(sub["y_pred"], categories=order, ordered=True), dropna=False)
+    st.plotly_chart(px.imshow(cm, text_auto=True, x=order, y=order, labels=dict(x="Predicted", y="Actual (Validation)"), color_continuous_scale="Blues", title=f"{mchoice} Confusion Matrix (Val Split)", template="plotly_dark"), use_container_width=True)
+
+
+def _page_phase6_inference() -> None:
+    st.header("Classical Inference Demonstration (Model Prediction vs Observation)")
+    st.warning("Outputs below are **single-observation classical model predictions**, NOT measured blockchain telemetry.")
+    reg_p = P6_DIR / "manifests" / "model_registry.json"
+    bounds_p = P6_DIR / "aggregated" / "train_feature_bounds.json"
+    if not reg_p.exists():
+        st.warning("No trained Phase 6B model registry found.")
+        return
+    from classical_ml.inference import predict_single_observation
+    from classical_ml.model_registry import load_registered_model
+
+    reg = json.loads(reg_p.read_text(encoding="utf-8"))
+    model_name = st.selectbox("Registered Classical Model", sorted(reg["models"].keys()))
+    c1, c2, c3 = st.columns(3)
+    arr = c1.number_input("transaction_arrival_rate (TPS)", 0.0, 100000.0, 2500.0)
+    mp = c2.number_input("mempool_size (txs)", 0.0, 1000000.0, 500.0)
+    lat = c3.number_input("network_latency_ms (ms)", 0.0, 5000.0, 45.0)
+    c4, c5, c6 = st.columns(3)
+    conf = c4.number_input("conflict_ratio", 0.0, 1.0, 0.25)
+    cpu = c5.number_input("cpu_utilisation (%)", 0.0, 100.0, 55.0)
+    bw = c6.number_input("bandwidth_utilisation", 0.0, 5.0, 0.15)
+    if st.button("Run Classical Prediction", type="primary"):
+        pipe, info = load_registered_model(reg_p, model_name, verify_hash=True)
+        bounds = json.loads(bounds_p.read_text(encoding="utf-8")) if bounds_p.exists() else None
+        out = predict_single_observation(pipe, {
+            "transaction_arrival_rate": arr, "mempool_size": mp, "network_latency_ms": lat,
+            "conflict_ratio": conf, "cpu_utilisation": cpu, "bandwidth_utilisation": bw,
+        }, train_bounds=bounds)
+        k1, k2 = st.columns(2)
+        k1.markdown(_kpi("Predicted Class", out["predicted_class"].upper(), f"Model: {model_name}"), unsafe_allow_html=True)
+        k2.markdown(_kpi("Inference Latency", f"{out['latency_ms']:.4f} ms", "Pipeline-inclusive single call"), unsafe_allow_html=True)
+        if out["range_warnings"]:
+            for w in out["range_warnings"]:
+                st.warning(w)
+        if out["probabilities"]:
+            st.json({"probabilities": out["probabilities"], "model_metadata": {"val_macro_f1": info.get("val_macro_f1"), "sha256": info.get("sha256", "")[:16]}})
+        elif out["decision_scores"]:
+            st.json({"decision_scores": out["decision_scores"], "model_metadata": {"val_macro_f1": info.get("val_macro_f1"), "sha256": info.get("sha256", "")[:16]}})
+
+
 def _page_figures() -> None:
     st.header("Publication Figures Gallery")
-    choice = st.radio("Phase", ["Phase 5", "Phase 4", "Phase 3", "Phase 2", "Phase 1"], horizontal=True)
-    fmap = {"Phase 5": P5_DIR, "Phase 4": P4_DIR, "Phase 3": P3_DIR, "Phase 2": P2_DIR, "Phase 1": P1_DIR}
+    choice = st.radio("Phase", ["Phase 6B", "Phase 5", "Phase 4", "Phase 3", "Phase 2", "Phase 1"], horizontal=True)
+    fmap = {"Phase 6B": P6_DIR, "Phase 5": P5_DIR, "Phase 4": P4_DIR, "Phase 3": P3_DIR, "Phase 2": P2_DIR, "Phase 1": P1_DIR}
     pngs = sorted((fmap[choice] / "figures").glob("*.png"))
     cols = st.columns(2)
     for i, p in enumerate(pngs):
@@ -294,9 +383,13 @@ def main() -> None:
     st.set_page_config(page_title="Q-BlockOpt | Blockchain Research Laboratory", layout="wide")
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
     st.sidebar.title("Q-BlockOpt Lab")
-    st.sidebar.caption("Phases 1–5 · G1–G5 & ML Datasets")
+    st.sidebar.caption("Phases 1–6B · Classical ML Dev")
     pages = {
         "Overview": _page_overview,
+        "Phase 6 Classical ML Laboratory": _page_phase6_classical_lab,
+        "Development Model Comparison": _page_phase6_comparison,
+        "Validation Confusion Matrix Explorer": _page_phase6_cm,
+        "Classical Inference Demonstration": _page_phase6_inference,
         "Phase 5 ML Dataset Explorer": _page_phase5_ml_explorer,
         "Action-Outcome Pareto Viewer": _page_phase5_pareto,
         "Network Communication Lab": _page_network_lab,

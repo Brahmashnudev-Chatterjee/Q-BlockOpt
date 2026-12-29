@@ -1,0 +1,11 @@
+scenario_id,split,workload_profile,base_arrival_rate_tps,nodes,topology,avg_degree,bandwidth_mbps,base_delay_ms,loss_prob,target_conflict_pct,seed_workload,seed_topology,seed_latency,seed_loss,seed_peer,seed_arrival,is_ood
+pilot_v2_scn_0000,pilot_v2_indep,sudden_spike,500.0,5,erdos_renyi,4,5.0,20.0,0.0,0.0,20001,20002,20003,20004,20005,20006,False
+pilot_v2_scn_0001,pilot_v2_indep,uniform,3500.0,10,watts_strogatz,4,10.0,50.0,0.001,90.0,20032,20033,20034,20035,20036,20037,False
+pilot_v2_scn_0002,pilot_v2_indep,gradual_ramp,10000.0,20,barabasi_albert,4,100.0,100.0,0.01,75.0,20063,20064,20065,20066,20067,20068,False
+pilot_v2_scn_0003,pilot_v2_indep,uniform,500.0,50,full_mesh,49,1.0,200.0,0.05,50.0,20094,20095,20096,20097,20098,20099,False
+pilot_v2_scn_0004,pilot_v2_indep,recovery,2000.0,100,ring,2,20.0,5.0,0.0,25.0,20125,20126,20127,20128,20129,20130,False
+pilot_v2_scn_0005,pilot_v2_indep,time_varying,7500.0,5,erdos_renyi,4,100.0,10.0,0.001,10.0,20156,20157,20158,20159,20160,20161,False
+pilot_v2_scn_0006,pilot_v2_indep,recovery,500.0,10,watts_strogatz,4,1.0,20.0,0.01,0.0,20187,20188,20189,20190,20191,20192,False
+pilot_v2_scn_0007,pilot_v2_indep,uniform,2000.0,20,barabasi_albert,4,10.0,50.0,0.05,90.0,20218,20219,20220,20221,20222,20223,False
+pilot_v2_scn_0008,pilot_v2_indep,time_varying,10000.0,50,full_mesh,49,100.0,100.0,0.0,75.0,20249,20250,20251,20252,20253,20254,False
+pilot_v2_scn_0009,pilot_v2_indep,time_varying,500.0,100,ring,2,5.0,200.0,0.001,50.0,20280,20281,20282,20283,20284,20285,False

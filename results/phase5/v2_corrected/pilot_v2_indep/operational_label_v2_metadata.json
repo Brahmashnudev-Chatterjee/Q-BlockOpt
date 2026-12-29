@@ -1,0 +1,21 @@
+{
+  "calibration_source": "pilot_v2_indep (seed namespace 20000+, 10 scenarios, 610 rows)",
+  "zero_seed_overlap_with_all_splits": true,
+  "pilot_v2_wait_quantiles_ms": {
+    "0.5": 14.257,
+    "0.75": 53.639,
+    "0.9": 2108.142
+  },
+  "pilot_v2_growth_quantiles_tx": {
+    "0.5": 0.0,
+    "0.75": 0.0,
+    "0.9": 1636.5
+  },
+  "thresholds_v2_sla": {
+    "low_rule": "future_wait_time_ms <= 14.3 AND future_queue_growth <= 0.0",
+    "high_rule": "future_wait_time_ms >= 53.6 OR future_queue_growth >= 100.0",
+    "moderate_rule": "otherwise",
+    "balanced_forced": false
+  },
+  "original_pilot_and_labels_preserved": true
+}

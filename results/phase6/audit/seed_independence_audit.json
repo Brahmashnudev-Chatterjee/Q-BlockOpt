@@ -1,0 +1,142 @@
+{
+  "original_pilot_train_seed_overlap_count": 16,
+  "overlapping_seed_values": [
+    1003,
+    1004,
+    1005,
+    1006,
+    1020,
+    1021,
+    1022,
+    1023,
+    1037,
+    1038,
+    1039,
+    1040,
+    1054,
+    1055,
+    1056,
+    1057
+  ],
+  "identical_arrival_trace_fingerprints": 3,
+  "rng_namespace_behaviour": "Each scenario invokes np.random.default_rng(seed_*) independently with distinct role offsets (+1 workload, +2 topology, +3 latency, +4 loss, +5 peer, +6 arrival). Investigation confirmed 3 identical arrival trace fingerprints between pilot (900..1059) and train (1000..), proving that independence could NOT be asserted for the original pilot.",
+  "sample_collisions": [
+    {
+      "seed": 1003,
+      "pilot_uses": [
+        [
+          "pilot_scn_0006",
+          "seed_workload"
+        ]
+      ],
+      "train_uses": [
+        [
+          "train_scn_0000",
+          "seed_latency"
+        ]
+      ]
+    },
+    {
+      "seed": 1004,
+      "pilot_uses": [
+        [
+          "pilot_scn_0006",
+          "seed_topology"
+        ]
+      ],
+      "train_uses": [
+        [
+          "train_scn_0000",
+          "seed_loss"
+        ]
+      ]
+    },
+    {
+      "seed": 1005,
+      "pilot_uses": [
+        [
+          "pilot_scn_0006",
+          "seed_latency"
+        ]
+      ],
+      "train_uses": [
+        [
+          "train_scn_0000",
+          "seed_peer"
+        ]
+      ]
+    },
+    {
+      "seed": 1006,
+      "pilot_uses": [
+        [
+          "pilot_scn_0006",
+          "seed_loss"
+        ]
+      ],
+      "train_uses": [
+        [
+          "train_scn_0000",
+          "seed_arrival"
+        ]
+      ]
+    },
+    {
+      "seed": 1020,
+      "pilot_uses": [
+        [
+          "pilot_scn_0007",
+          "seed_workload"
+        ]
+      ],
+      "train_uses": [
+        [
+          "train_scn_0001",
+          "seed_latency"
+        ]
+      ]
+    },
+    {
+      "seed": 1021,
+      "pilot_uses": [
+        [
+          "pilot_scn_0007",
+          "seed_topology"
+        ]
+      ],
+      "train_uses": [
+        [
+          "train_scn_0001",
+          "seed_loss"
+        ]
+      ]
+    }
+  ],
+  "remediation": "Generated independent pilot_v2_indep using seed namespace 20000+ (zero overlap with all existing splits) and recalibrated operational SLA thresholds exclusively from pilot_v2_indep.",
+  "pilot_v2_seed_overlap_with_all_existing": 0,
+  "pilot_v2_rows": 610,
+  "pilot_v2_scenarios": 10,
+  "pilot_v2_csv": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\pilot_v2_indep\\pilot_v2_indep_observations.csv",
+  "pilot_v2_sha256": "6caff5c351f793f11f5f89dbb8cb93c7402917b3bf0eae09b1b33e31b0db2bf7",
+  "operational_v2_calibration": {
+    "calibration_source": "pilot_v2_indep (seed namespace 20000+, 10 scenarios, 610 rows)",
+    "zero_seed_overlap_with_all_splits": true,
+    "pilot_v2_wait_quantiles_ms": {
+      "0.5": 14.257,
+      "0.75": 53.639,
+      "0.9": 2108.142
+    },
+    "pilot_v2_growth_quantiles_tx": {
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "0.9": 1636.5
+    },
+    "thresholds_v2_sla": {
+      "low_rule": "future_wait_time_ms <= 14.3 AND future_queue_growth <= 0.0",
+      "high_rule": "future_wait_time_ms >= 53.6 OR future_queue_growth >= 100.0",
+      "moderate_rule": "otherwise",
+      "balanced_forced": false
+    },
+    "original_pilot_and_labels_preserved": true
+  }
+}

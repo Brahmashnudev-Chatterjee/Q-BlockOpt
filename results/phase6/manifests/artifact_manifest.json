@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-29T10:08:19.126799+00:00",
+  "quantum_models_trained": false,
+  "reserved_test_accessed": false,
+  "dataset_sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214",
+  "artifacts": {
+    "default_model_metrics.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\aggregated\\default_model_metrics.csv",
+      "size_bytes": 1657,
+      "sha256": "c89aabe9f1b11f808fd4c68a104d20f38abdf4175c133e0d8f861b1702314d73"
+    },
+    "grouped_cv_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\raw\\grouped_cv_results.csv",
+      "size_bytes": 6340,
+      "sha256": "1b31693f6371008195b71d651962e3c6d2f8eb16e45dc39b4b2b7bade318446b"
+    },
+    "resource_metrics.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\aggregated\\resource_metrics.csv",
+      "size_bytes": 1201,
+      "sha256": "dc4aed085e4aef20276e2b83ed5aa9203850696c0ae7517980bb319f6f1b959f"
+    },
+    "per_class_metrics.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\aggregated\\per_class_metrics.csv",
+      "size_bytes": 1264,
+      "sha256": "8c230d4b6e85e764de383d1fcb45bfcee302c5136afd4f41470ca166d8b719c2"
+    },
+    "model_comparison.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\aggregated\\model_comparison.csv",
+      "size_bytes": 2015,
+      "sha256": "fe503ad6d756b29ddbd8b90b14ac8221e89548d651c0eaefad88f3bcd0dfed33"
+    },
+    "validation_predictions.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\predictions\\validation_predictions.csv",
+      "size_bytes": 910158,
+      "sha256": "44a21bca1180613802d7d71ad0cc2ee8197bb928224607e862de366da088d12d"
+    },
+    "model_registry.json": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\manifests\\model_registry.json",
+      "size_bytes": 6552,
+      "sha256": "3b5a2d7ca8037b6b2b2586fdc777b788bececbe321c5ee0eaa4d2ab578c938af"
+    }
+  }
+}

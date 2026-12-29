@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "models": {
+    "dummy_majority": {
+      "model_name": "dummy_majority",
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\models\\classical\\development\\dummy_majority.joblib",
+      "file_size_bytes": 671,
+      "file_size_kb": 0.66,
+      "sha256": "b91a732df4b05c499c3153b26d90435abdb45cb5611fc9bff5833f611712c14c",
+      "load_time_ms": 0.5278,
+      "dataset_sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214",
+      "features": [
+        "transaction_arrival_rate",
+        "mempool_size",
+        "network_latency_ms",
+        "conflict_ratio",
+        "cpu_utilisation",
+        "bandwidth_utilisation"
+      ],
+      "class_order": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "random_state": 42,
+      "sklearn_version": "1.9.1",
+      "val_macro_f1": 0.173239,
+      "registered_utc": "2026-12-29T10:07:17.923493+00:00"
+    },
+    "logistic_regression": {
+      "model_name": "logistic_regression",
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\models\\classical\\development\\logistic_regression.joblib",
+      "file_size_bytes": 2074,
+      "file_size_kb": 2.03,
+      "sha256": "2a91979dcb2f29d49d9ad1516fc5a1cde051662027364e54cf405f30c610a7e0",
+      "load_time_ms": 0.834,
+      "dataset_sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214",
+      "features": [
+        "transaction_arrival_rate",
+        "mempool_size",
+        "network_latency_ms",
+        "conflict_ratio",
+        "cpu_utilisation",
+        "bandwidth_utilisation"
+      ],
+      "class_order": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "random_state": 42,
+      "sklearn_version": "1.9.1",
+      "val_macro_f1": 0.878287,
+      "registered_utc": "2026-12-29T10:07:18.859143+00:00"
+    },
+    "decision_tree": {
+      "model_name": "decision_tree",
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\models\\classical\\development\\decision_tree.joblib",
+      "file_size_bytes": 124284,
+      "file_size_kb": 121.37,
+      "sha256": "14d32ad95a45599c20a34684e8a0340bc9f9c4ad8a1dac569c53ef516e019400",
+      "load_time_ms": 26.5699,
+      "dataset_sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214",
+      "features": [
+        "transaction_arrival_rate",
+        "mempool_size",
+        "network_latency_ms",
+        "conflict_ratio",
+        "cpu_utilisation",
+        "bandwidth_utilisation"
+      ],
+      "class_order": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "random_state": 42,
+      "sklearn_version": "1.9.1",
+      "val_macro_f1": 0.846945,
+      "registered_utc": "2026-12-29T10:07:19.573645+00:00"
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\models\\classical\\development\\random_forest.joblib",
+      "file_size_bytes": 10580291,
+      "file_size_kb": 10332.32,
+      "sha256": "a83a91aedfd0c7dc17349696a91c36162498de272a2d5c1c575c523df9f71715",
+      "load_time_ms": 47.0794,
+      "dataset_sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214",
+      "features": [
+        "transaction_arrival_rate",
+        "mempool_size",
+        "network_latency_ms",
+        "conflict_ratio",
+        "cpu_utilisation",
+        "bandwidth_utilisation"
+      ],
+      "class_order": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "random_state": 42,
+      "sklearn_version": "1.9.1",
+      "val_macro_f1": 0.891457,
+      "registered_utc": "2026-12-29T10:07:29.343907+00:00"
+    },
+    "svm_rbf": {
+      "model_name": "svm_rbf",
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\models\\classical\\development\\svm_rbf.joblib",
+      "file_size_bytes": 175726,
+      "file_size_kb": 171.61,
+      "sha256": "646f8cea3042a08fc9e6a86cd4ae0e889102de2e514f9276368951e4559bf032",
+      "load_time_ms": 1.2351,
+      "dataset_sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214",
+      "features": [
+        "transaction_arrival_rate",
+        "mempool_size",
+        "network_latency_ms",
+        "conflict_ratio",
+        "cpu_utilisation",
+        "bandwidth_utilisation"
+      ],
+      "class_order": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "random_state": 42,
+      "sklearn_version": "1.9.1",
+      "val_macro_f1": 0.876646,
+      "registered_utc": "2026-12-29T10:07:39.800486+00:00"
+    },
+    "gradient_boosting": {
+      "model_name": "gradient_boosting",
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\models\\classical\\development\\gradient_boosting.joblib",
+      "file_size_bytes": 390635,
+      "file_size_kb": 381.48,
+      "sha256": "d7b989a6a75d31c70bddcea7d7865f161d49244f6d9318e95992b10648e6e3e6",
+      "load_time_ms": 32.3372,
+      "dataset_sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214",
+      "features": [
+        "transaction_arrival_rate",
+        "mempool_size",
+        "network_latency_ms",
+        "conflict_ratio",
+        "cpu_utilisation",
+        "bandwidth_utilisation"
+      ],
+      "class_order": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "random_state": 42,
+      "sklearn_version": "1.9.1",
+      "val_macro_f1": 0.894681,
+      "registered_utc": "2026-12-29T10:07:56.799990+00:00"
+    },
+    "mlp_32_16": {
+      "model_name": "mlp_32_16",
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\models\\classical\\development\\mlp_32_16.joblib",
+      "file_size_bytes": 38106,
+      "file_size_kb": 37.21,
+      "sha256": "7661738d21058752dbf182fe0d78bcb19433a7a3f8c449557a72a9b8d5cfac53",
+      "load_time_ms": 2.8908,
+      "dataset_sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214",
+      "features": [
+        "transaction_arrival_rate",
+        "mempool_size",
+        "network_latency_ms",
+        "conflict_ratio",
+        "cpu_utilisation",
+        "bandwidth_utilisation"
+      ],
+      "class_order": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "random_state": 42,
+      "sklearn_version": "1.9.1",
+      "val_macro_f1": 0.895049,
+      "registered_utc": "2026-12-29T10:08:18.874325+00:00"
+    }
+  }
+}

@@ -179,7 +179,58 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         )
         print(json.dumps({"phase": 5, "validation_passed": ok, "congestion_rows": rj["quality"]["congestion_rows"], "action_outcome_rows": rj["quality"]["action_outcome_rows"], "leakage_free": rj["leakage"]["leakage_free"], "figure_png_count": len(pngs)}, indent=2))
         return 0 if ok else 1
+    if str(args.phase).lower() == "6b":
+        r6 = PROJECT_ROOT / "results" / "phase6"
+        req = [
+            r6 / "audit" / "pretraining_corrections.json",
+            r6 / "audit" / "seed_independence_audit.json",
+            r6 / "audit" / "surrogate_dataset_lineage.json",
+            r6 / "aggregated" / "default_model_metrics.csv",
+            r6 / "raw" / "grouped_cv_results.csv",
+            r6 / "predictions" / "validation_predictions.csv",
+            r6 / "aggregated" / "resource_metrics.csv",
+            r6 / "aggregated" / "per_class_metrics.csv",
+            r6 / "aggregated" / "model_comparison.csv",
+            r6 / "manifests" / "model_registry.json",
+            r6 / "manifests" / "artifact_manifest.json",
+            r6 / "reports" / "phase6b_report.md",
+        ]
+        missing = [str(x) for x in req if not x.exists()]
+        pngs = list((r6 / "figures").glob("*.png"))
+        sys_ok = True
+        if (r6 / "system_information.json").exists():
+            si = json.loads((r6 / "system_information.json").read_text(encoding="utf-8"))
+            sys_ok = (not si.get("quantum_models_trained", True)) and (not si.get("reserved_test_accessed", True))
+        ok = (not missing) and len(pngs) >= 12 and sys_ok
+        print(json.dumps({"phase": "6b", "validation_passed": ok, "missing": missing, "figure_png_count": len(pngs), "quantum_free_and_no_test_access": sys_ok}, indent=2))
+        return 0 if ok else 1
     return 1
+
+
+def _cmd_train_classical(args: argparse.Namespace) -> int:
+    from experiments.benchmark_phase6 import run_phase6b_training
+    from experiments.classical_analysis import generate_phase6b_report
+    from experiments.visualisation_phase6 import generate_phase6b_figures
+
+    cfg_path = Path(args.config) if args.config else None
+    res = run_phase6b_training(config_path=cfg_path, quick=bool(args.quick))
+    if not args.quick:
+        generate_phase6b_figures()
+        generate_phase6b_report()
+    print(json.dumps({"quick": res["quick"], "train_rows": res["train_rows"], "val_rows": res["val_rows"], "best_model": res["metrics"][0]["model"], "best_val_macro_f1": res["metrics"][0]["macro_f1"]}, indent=2))
+    return 0
+
+
+def _cmd_benchmark_classical(args: argparse.Namespace) -> int:
+    from experiments.benchmark_phase6 import run_phase6b_training
+    from experiments.classical_analysis import generate_phase6b_report
+    from experiments.visualisation_phase6 import generate_phase6b_figures
+
+    res = run_phase6b_training(quick=False)
+    generate_phase6b_figures()
+    rep = generate_phase6b_report()
+    print(json.dumps({"development_benchmark": bool(args.development), "report": str(rep), "best_model": res["metrics"][0]["model"], "best_val_macro_f1": res["metrics"][0]["macro_f1"]}, indent=2))
+    return 0
 
 
 def _cmd_compare(args: argparse.Namespace) -> int:
@@ -236,8 +287,17 @@ def build_parser() -> argparse.ArgumentParser:
     pa.set_defaults(func=_cmd_analyse)
 
     pv = sub.add_parser("validate", help="Validate phase outputs.")
-    pv.add_argument("--phase", type=int, default=4)
+    pv.add_argument("--phase", type=str, default="4")
     pv.set_defaults(func=_cmd_validate)
+
+    ptc = sub.add_parser("train-classical", help="Train Phase 6B classical ML models (development only).")
+    ptc.add_argument("--config", type=str, default=None)
+    ptc.add_argument("--quick", action="store_true")
+    ptc.set_defaults(func=_cmd_train_classical)
+
+    pbc = sub.add_parser("benchmark-classical", help="Run full Phase 6B classical development benchmark.")
+    pbc.add_argument("--development", action="store_true", default=True)
+    pbc.set_defaults(func=_cmd_benchmark_classical)
 
     pc = sub.add_parser("compare", help="Print paired group comparisons.")
     pc.add_argument("--groups", nargs="+", required=True)

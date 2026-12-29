@@ -1,0 +1,9 @@
+model,is_reference_baseline,train_rows,val_rows,n_iter,convergence_warnings,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,high_recall,mcc,cohen_kappa,roc_auc_ovr_macro,avg_precision_macro,log_loss,brier_multiclass,unavailable_reason
+logistic_regression,False,915,305,39.0,0,0.82623,0.83882,0.82689,0.83882,0.829295,0.822684,0.816514,0.74212,0.739232,0.923915,0.891971,0.476572,0.270318,
+random_forest,False,915,305,,0,0.832787,0.844844,0.846811,0.844844,0.82612,0.822056,0.972477,0.766219,0.749863,0.950224,0.913766,0.459619,0.23599,
+gradient_boosting,False,915,305,,0,0.819672,0.831749,0.827853,0.831749,0.814482,0.809584,0.944954,0.742982,0.730002,0.953231,0.923122,0.409481,0.252516,
+causal_persistence,True,915,305,,0,0.806557,0.808971,0.810849,0.808971,0.809832,0.807025,0.834862,0.707802,0.707722,,,,,Predictor exposes neither probability nor decision-score outputs.
+mlp_32_16,False,915,305,340.0,0,0.783607,0.80081,0.786066,0.80081,0.781257,0.773381,0.834862,0.686506,0.676699,0.926745,0.879177,0.460099,0.289102,
+decision_tree,False,915,305,,0,0.760656,0.773892,0.759716,0.773892,0.763884,0.75645,0.770642,0.643082,0.640922,0.826649,0.672025,8.626842,0.478689,
+svm_rbf,False,915,305,137.0,4,0.760656,0.77865,0.767543,0.77865,0.763546,0.751375,0.798165,0.649072,0.641014,0.898255,0.811098,,,Model configured without calibrated probabilities (probability=False); log_loss and brier_multiclass are null; decision_function used for ROC-AUC/AP where applicable.
+dummy_majority,True,915,305,,0,0.363934,0.333333,0.121311,0.333333,0.177885,0.194215,0.0,0.0,0.0,0.5,0.333333,22.926127,1.272131,

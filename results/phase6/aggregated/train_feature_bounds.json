@@ -1,0 +1,26 @@
+{
+  "transaction_arrival_rate": [
+    62.5,
+    22125.0
+  ],
+  "mempool_size": [
+    0.0,
+    157934.0
+  ],
+  "network_latency_ms": [
+    4.1819,
+    254.6578
+  ],
+  "conflict_ratio": [
+    0.0,
+    0.95937
+  ],
+  "cpu_utilisation": [
+    5.0,
+    100.0
+  ],
+  "bandwidth_utilisation": [
+    0.00019,
+    0.127072
+  ]
+}

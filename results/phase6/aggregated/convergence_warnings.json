@@ -1,0 +1,17 @@
+{
+  "causal_persistence": [],
+  "dummy_majority": [],
+  "logistic_regression": [],
+  "decision_tree": [],
+  "random_forest": [],
+  "svm_rbf": [
+    "fold_0:FutureWarning:The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`",
+    "fold_1:FutureWarning:The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`",
+    "fold_2:FutureWarning:The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`",
+    "fold_3:FutureWarning:The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`",
+    "fold_4:FutureWarning:The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`",
+    "final_fit:FutureWarning:The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+  ],
+  "gradient_boosting": [],
+  "mlp_32_16": []
+}

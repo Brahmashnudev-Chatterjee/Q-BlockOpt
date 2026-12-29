@@ -1,0 +1,4 @@
+{
+  "causal_reused_predictions": 300,
+  "fallback_first_window_predictions": 5
+}

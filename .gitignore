@@ -84,3 +84,4 @@ results/phase4/logs/*.log
 results/phase4/checkpoints/*.csv
 results/phase5/logs/*.log
 results/phase6/logs/*.log
+results/phase6/checkpoints/
