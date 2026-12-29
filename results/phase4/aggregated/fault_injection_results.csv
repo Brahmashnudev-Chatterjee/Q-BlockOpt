@@ -1,0 +1,8 @@
+fault_case,passed,details
+duplicate_message_suppression,True,"payloads=1, dups=26"
+corrupted_payload_dropped,True,"corrupted_dropped=4, delivery_ratio=0.0"
+temporary_link_failure,True,"failed=2, delivery_ratio=1.000"
+disconnected_peer_node,True,"incomplete=1, delivery_ratio=0.889"
+bounded_queue_overflow,True,"overflows=129, max_q=2"
+message_loss_and_retries,True,"lost=24, retried=20, failed=4"
+disconnected_topology_partial_coverage,True,"delivery_ratio=0.333, components=2"

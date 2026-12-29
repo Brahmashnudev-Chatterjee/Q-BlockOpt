@@ -5,6 +5,7 @@ from __future__ import annotations
 from concurrent.futures import Executor, ProcessPoolExecutor, ThreadPoolExecutor
 import multiprocessing as mp
 import os
+import threading
 import time
 from typing import Any
 
@@ -23,6 +24,9 @@ class ManagedWorkerPool:
         self.startup_time_ns: int = 0
         self.shutdown_time_ns: int = 0
         self._proc = psutil.Process(os.getpid())
+        self._mon_stop = threading.Event()
+        self._mon_thread: threading.Thread | None = None
+        self.live_samples: list[dict[str, float | None]] = []
 
     def start(self) -> Executor | None:
         """Create and warm up the underlying pool (idempotent)."""
@@ -39,11 +43,43 @@ class ManagedWorkerPool:
         self.startup_time_ns = time.perf_counter_ns() - t0
         return self.executor
 
-    def sample_cpu_and_memory(self) -> dict[str, float]:
+    def _monitor_loop(self, interval_s: float) -> None:
+        while not self._mon_stop.is_set():
+            self.live_samples.append(self.sample_cpu_and_memory())
+            self._mon_stop.wait(interval_s)
+
+    def start_live_monitoring(self, interval_s: float = 0.05) -> None:
+        """Sample parent + live child worker CPU/RSS continuously while workers run."""
+        self.live_samples.clear()
+        self._mon_stop.clear()
+        self._mon_thread = threading.Thread(target=self._monitor_loop, args=(interval_s,), daemon=True)
+        self._mon_thread.start()
+
+    def stop_live_monitoring(self) -> dict[str, float | None]:
+        """Stop live background monitoring and return peak metrics (None if unmeasured)."""
+        self._mon_stop.set()
+        if self._mon_thread is not None:
+            self._mon_thread.join(timeout=2.0)
+            self._mon_thread = None
+        # Capture final sample if pool is still alive
+        if not self.live_samples:
+            self.live_samples.append(self.sample_cpu_and_memory())
+        child_rss_vals = [s["child_rss_sum_mb"] for s in self.live_samples if s["child_rss_sum_mb"] is not None]
+        child_cpu_vals = [s["child_cpu_s"] for s in self.live_samples if s["child_cpu_s"] is not None]
+        parent_rss_vals = [float(s["parent_rss_mb"]) for s in self.live_samples if s["parent_rss_mb"] is not None]
+        return {
+            "peak_parent_rss_mb": max(parent_rss_vals) if parent_rss_vals else None,
+            "peak_child_rss_sum_mb": max(child_rss_vals) if child_rss_vals else None,
+            "max_child_cpu_s": max(child_cpu_vals) if child_cpu_vals else None,
+            "sample_count": float(len(self.live_samples)),
+        }
+
+    def sample_cpu_and_memory(self) -> dict[str, float | None]:
         """Sample parent process plus any live child worker processes.
 
-        Note: Summed child RSS can double-count shared OS pages; reported
-        separately from parent RSS for scientific honesty.
+        Returns ``None`` for child metrics when no child worker processes are
+        alive rather than conflating unmeasured child usage with zero.
+        Note: Summed child RSS may double-count shared OS pages.
         """
         parent_cpu = self._proc.cpu_times()
         parent_cpu_s = float(parent_cpu.user + parent_cpu.system)
@@ -62,12 +98,13 @@ class ManagedWorkerPool:
                     continue
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             pass
+        has_children = child_count > 0
         return {
             "parent_cpu_s": parent_cpu_s,
-            "child_cpu_s": child_cpu_s,
-            "aggregate_cpu_s": parent_cpu_s + child_cpu_s,
+            "child_cpu_s": child_cpu_s if has_children else None,
+            "aggregate_cpu_s": (parent_cpu_s + child_cpu_s) if has_children else parent_cpu_s,
             "parent_rss_mb": parent_rss_mb,
-            "child_rss_sum_mb": child_rss_mb,
+            "child_rss_sum_mb": child_rss_mb if has_children else None,
             "child_count": float(child_count),
         }
 

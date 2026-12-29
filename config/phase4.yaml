@@ -1,0 +1,55 @@
+# Q-BlockOpt — Phase 4 Experimental Configuration
+# P2P Network Communication Optimisation & Six-Group Framework (G1–G5)
+# All network propagation results are SIMULATED (SimPy discrete-event).
+
+experiment:
+  name: "Q-BlockOpt_Phase4_Network_G4_G5"
+  groups: ["G1", "G2", "G3", "G2_G3", "G4", "G5"]
+  random_seeds: [42, 43, 44, 45, 46]
+  pilot_seed: 99
+  pilot_nodes: 20
+
+defaults:
+  topology: "watts_strogatz"
+  nodes: 20
+  avg_degree: 4
+  environment: "moderate"
+  fanout: 3
+  message_batch_size: 25
+  message_batch_wait_ms: 10.0
+  capacity: 100
+  compression_level: 6
+  num_accounts: 1000
+  max_propagated_units: 20
+
+experiments:
+  a_topologies: ["full_mesh", "ring", "erdos_renyi", "watts_strogatz", "barabasi_albert"]
+  a_nodes: [10, 20, 50]
+  a_seeds: [42, 43, 44]
+  b_nodes: [5, 10, 20, 50, 100]
+  b_seeds: [42, 43, 44, 45, 46]
+  c_fanouts: [2, 3, 5, 8]
+  c_nodes: [20, 50]
+  c_seeds: [42, 43, 44]
+  d_bandwidths_mbps: [1.0, 5.0, 10.0, 20.0, 100.0]
+  d_delays_ms: [10.0, 50.0, 100.0, 200.0]
+  d_seeds: [42, 43, 44]
+  e_protocols: ["N0", "N1", "N2", "N3", "N4"]
+  e_seeds: [42, 43, 44, 45, 46]
+  f_arrival_rates_tps: [500.0, 2000.0, 5000.0, 7500.0, 10000.0]
+  f_patterns: ["constant", "bursty"]
+  f_seeds: [42, 43, 44]
+  g_loss_probs: [0.0, 0.001, 0.01, 0.05]
+  g_seeds: [42, 43, 44]
+  h_volumes: [1000, 5000, 10000, 50000, 100000]
+  h_seeds: [42, 43, 44, 45, 46]
+  i_compression_levels: [0, 1, 6, 9]
+  i_environments: ["high_bandwidth", "moderate", "constrained"]
+  i_seeds: [42, 43, 44]
+
+paths:
+  output_dir: "results/phase4"
+  dataset_dir: "datasets/simulation/phase4"
+  topology_dir: "results/phase4/topologies"
+  checkpoint_dir: "results/phase4/checkpoints"
+  trace_dir: "results/phase4/traces"
