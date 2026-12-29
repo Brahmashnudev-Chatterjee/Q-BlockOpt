@@ -1,0 +1,58 @@
+{
+  "name": "ood_multiclass",
+  "purpose": "Independent multi-class OOD generalisation set covering unseen workload/network parameter values; kept separate from frozen Phase 5 partitions.",
+  "extreme_stress_test_preserved": "results/phase5/splits/congestion_ood_test.csv (10 scenarios, 610 rows, 100% high)",
+  "seed_family": "9000+ (disjoint from 900, 1000, 3000, 5000, 7000)",
+  "scenario_count": 24,
+  "row_count": 1464,
+  "unseen_values_used": {
+    "arrival_rates_tps": [
+      400.0,
+      900.0,
+      1800.0,
+      3200.0,
+      6200.0,
+      12500.0
+    ],
+    "nodes": [
+      15,
+      35,
+      75
+    ],
+    "bandwidths_mbps": [
+      3.0,
+      15.0,
+      35.0,
+      75.0
+    ],
+    "delays_ms": [
+      8.0,
+      35.0,
+      75.0,
+      130.0
+    ],
+    "loss_probs": [
+      0.005,
+      0.025
+    ],
+    "avg_degree_non_ring": 6,
+    "conflict_targets_pct": [
+      15.0,
+      40.0,
+      65.0
+    ]
+  },
+  "quantile_class_distribution": {
+    "moderate": 784,
+    "high": 384,
+    "low": 296
+  },
+  "operational_class_distribution": {
+    "low": 847,
+    "high": 384,
+    "moderate": 233
+  },
+  "dataset_sha256": "a8f7e7e7c0e2e0ba05cf1263ec59494eb0edfba62cd42b7bd644cea974ea0037",
+  "scenarios_sha256": "219fc57a03b9146f28eea362f2698dd2526b52ed1427e51c9bba5b91f887fbe1",
+  "generated_utc": "2026-12-29T09:52:04.197959+00:00"
+}

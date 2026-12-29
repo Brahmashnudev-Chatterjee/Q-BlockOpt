@@ -1,0 +1,164 @@
+{
+  "leakage_audit_base": {
+    "leakage_free": true,
+    "leaked_columns": [],
+    "temporal_violations": 0,
+    "splits_disjoint": true,
+    "issues": []
+  },
+  "split_scenario_check": {
+    "disjoint": true,
+    "split_counts": {
+      "ood_test": 610,
+      "pilot": 610,
+      "test": 1464,
+      "train": 6832,
+      "val": 1464
+    },
+    "split_scenarios": {
+      "ood_test": 10,
+      "pilot": 10,
+      "test": 24,
+      "train": 112,
+      "val": 24
+    },
+    "overlaps": {}
+  },
+  "run_id_overlaps": {
+    "ood_test__pilot": 0,
+    "ood_test__test": 0,
+    "ood_test__train": 0,
+    "ood_test__val": 0,
+    "pilot__test": 0,
+    "pilot__train": 0,
+    "pilot__val": 0,
+    "test__train": 0,
+    "test__val": 0,
+    "train__val": 0
+  },
+  "observation_id_overlaps": {
+    "ood_test__pilot": 0,
+    "ood_test__test": 0,
+    "ood_test__train": 0,
+    "ood_test__val": 0,
+    "pilot__test": 0,
+    "pilot__train": 0,
+    "pilot__val": 0,
+    "test__train": 0,
+    "test__val": 0,
+    "train__val": 0
+  },
+  "counterfactual_state_overlaps": {
+    "ood_test__pilot": 0,
+    "ood_test__test": 0,
+    "ood_test__train": 0,
+    "ood_test__val": 0,
+    "pilot__test": 0,
+    "pilot__train": 0,
+    "pilot__val": 0,
+    "test__train": 0,
+    "test__val": 0,
+    "train__val": 0
+  },
+  "seed_stream_overlaps": {
+    "ood_test__pilot": 0,
+    "ood_test__test": 0,
+    "ood_test__train": 0,
+    "ood_test__val": 0,
+    "pilot__test": 0,
+    "pilot__train": 16,
+    "pilot__val": 0,
+    "test__train": 0,
+    "test__val": 0,
+    "train__val": 0
+  },
+  "workload_profile_types_shared_intentionally": {
+    "ood_test__pilot": [
+      "high_conflict",
+      "recovery",
+      "sudden_spike"
+    ],
+    "ood_test__test": [
+      "bursty",
+      "high_conflict",
+      "sudden_spike"
+    ],
+    "ood_test__train": [
+      "bursty",
+      "high_conflict",
+      "recovery",
+      "sudden_spike"
+    ],
+    "ood_test__val": [
+      "bursty",
+      "high_conflict",
+      "recovery",
+      "sudden_spike"
+    ],
+    "pilot__test": [
+      "high_conflict",
+      "hotspot",
+      "sudden_spike",
+      "time_varying",
+      "uniform"
+    ],
+    "pilot__train": [
+      "high_conflict",
+      "hotspot",
+      "recovery",
+      "sudden_spike",
+      "time_varying",
+      "uniform"
+    ],
+    "pilot__val": [
+      "high_conflict",
+      "hotspot",
+      "recovery",
+      "sudden_spike",
+      "time_varying",
+      "uniform"
+    ],
+    "test__train": [
+      "bursty",
+      "constant",
+      "gradual_ramp",
+      "high_conflict",
+      "hotspot",
+      "sudden_spike",
+      "time_varying",
+      "uniform"
+    ],
+    "test__val": [
+      "bursty",
+      "constant",
+      "gradual_ramp",
+      "high_conflict",
+      "hotspot",
+      "sudden_spike",
+      "time_varying",
+      "uniform"
+    ],
+    "train__val": [
+      "bursty",
+      "constant",
+      "gradual_ramp",
+      "high_conflict",
+      "hotspot",
+      "recovery",
+      "sudden_spike",
+      "time_varying",
+      "uniform"
+    ]
+  },
+  "workload_profile_note": "Workload profile category names (e.g., bursty, hotspot) intentionally appear across splits so models generalise across unseen scenarios/seeds of each regime. scenario_id, run_id, observation_id, and counterfactual state keys are strictly disjoint across ALL splits. Raw integer seed streams are strictly disjoint across train, val, test, ood_test, and ood_multiclass; however, pilot (seed_start=900, stride=17 -> max 1059) overlaps numerically with train (seed_start=1000) on 16 integer seeds (pilot is excluded from training/CV/testing).",
+  "timestamp_availability_checks": {
+    "window_start_le_end": 0,
+    "window_end_eq_pred_time": 0,
+    "pred_time_le_horizon_start": 0,
+    "horizon_start_lt_end": 0,
+    "future_cols_in_primary6": [],
+    "future_cols_in_extended18": []
+  },
+  "timestamps_strictly_causal": true,
+  "all_independence_checks_passed": false
+}

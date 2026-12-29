@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-29T09:52:07.576813+00:00",
+  "source_split": "train_only (112 scenarios, 6,832 rows)",
+  "nesting_verified": true,
+  "nesting_relation": "train_250 \u2282 train_500 \u2282 train_1000 \u2282 train_2000 \u2282 train",
+  "sampling_strategy": "Seeded (6100) round-robin across all 112 train scenarios stratified by quantile congestion class.",
+  "subsets": {
+    "train_250": {
+      "rows": 250,
+      "unique_scenarios": 112,
+      "class_counts": {
+        "moderate": 97,
+        "low": 95,
+        "high": 58
+      },
+      "observation_ids_sha256": "fbbbda68f9be94cf266639cb80d65463ecdcc28a654b8f9a48bb0bdd089b167a",
+      "file_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\subsets\\train_subset_250.csv",
+      "file_sha256": "39db9dcfdbfb6fd5a508b90f07058410e1362b14ceda2d8426076c75396d2709"
+    },
+    "train_500": {
+      "rows": 500,
+      "unique_scenarios": 112,
+      "class_counts": {
+        "moderate": 229,
+        "low": 141,
+        "high": 130
+      },
+      "observation_ids_sha256": "fcda557c88fbb6258498a9ed0be1e17230ac0433c3cf0ac4a3137c0c0a4cea07",
+      "file_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\subsets\\train_subset_500.csv",
+      "file_sha256": "0c61d298a0ca69ba36440ef09ffbc41215f9d15861b255330762b941d3c1275f"
+    },
+    "train_1000": {
+      "rows": 1000,
+      "unique_scenarios": 112,
+      "class_counts": {
+        "moderate": 431,
+        "high": 290,
+        "low": 279
+      },
+      "observation_ids_sha256": "b07cc5073901229e15a75b0274188a98a0095fc5057d6f5c031fae9edfdbaf28",
+      "file_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\subsets\\train_subset_1000.csv",
+      "file_sha256": "6b8fa752e266e6b3da5861e27ba39c31b9606a7b530aafe6704bc0e099051ce0"
+    },
+    "train_2000": {
+      "rows": 2000,
+      "unique_scenarios": 112,
+      "class_counts": {
+        "moderate": 790,
+        "high": 655,
+        "low": 555
+      },
+      "observation_ids_sha256": "2a1be1a5b4fa8550bcbebc8fc57374ef0e9a8373f17989551673b05c5bfb284b",
+      "file_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\subsets\\train_subset_2000.csv",
+      "file_sha256": "b86f81b94d58d28ae5cd30b48c76be3945008dbf23df2e7657423ce5211d2e19"
+    }
+  },
+  "reserved_test_partitions": {
+    "test": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\splits\\congestion_test.csv",
+      "rows": 1464,
+      "sha256": "07d427d439b3f25836b68f6acede367e5170ef8d771c79dcbd254a8a3da41668",
+      "status": "RESERVED_DO_NOT_USE_FOR_MODEL_SELECTION"
+    },
+    "ood_test": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\splits\\congestion_ood_test.csv",
+      "rows": 610,
+      "sha256": "2d995101abfdf1c7755f0aed1227f18bc4efdf60ed4f20c219a6884c19c9e0d0",
+      "status": "RESERVED_DO_NOT_USE_FOR_MODEL_SELECTION"
+    },
+    "ood_multiclass": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\ood_multiclass\\ood_multiclass_dataset.csv",
+      "rows": 1464,
+      "sha256": "a8f7e7e7c0e2e0ba05cf1263ec59494eb0edfba62cd42b7bd644cea974ea0037",
+      "status": "RESERVED_DO_NOT_USE_FOR_MODEL_SELECTION"
+    }
+  }
+}

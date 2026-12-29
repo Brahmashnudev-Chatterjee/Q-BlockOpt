@@ -1,0 +1,755 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-29T09:52:11.599604+00:00",
+  "ml_training_performed": false,
+  "phase3_evidence_note": "The 1,000 rows in results/phase3/v2_corrected/transaction_latency_targeted_v2.csv are targeted rerun evidence (ProcessPoolExecutor max_workers=2, seed=42), NOT recovery of the full historical Phase 3 latency export.",
+  "counts": {
+    "congestion_rows": 10980,
+    "action_outcome_rows": 30240,
+    "scenarios": 180
+  },
+  "registry_verification": {
+    "all_verified": true,
+    "datasets": {
+      "congestion_dataset": {
+        "exists": true,
+        "size_bytes": 2657393,
+        "expected_size_bytes": 2657393,
+        "sha256_match": true,
+        "sha256": "126303bd9920f4e59eeaa227f6c94bee94823a13a5e481fe47b16110b3241214"
+      },
+      "action_outcome_dataset": {
+        "exists": true,
+        "size_bytes": 5663898,
+        "expected_size_bytes": 5663898,
+        "sha256_match": true,
+        "sha256": "77e0e3c3553379c71ad40955886a192b0e4ad26b93258d24970797dacdf16e3c"
+      },
+      "scenarios": {
+        "exists": true,
+        "size_bytes": 20253,
+        "expected_size_bytes": 20253,
+        "sha256_match": true,
+        "sha256": "2803b6ef83648bf6b65a20499e45b85cc9759fa14f6703734d07a67702bd346f"
+      }
+    }
+  },
+  "independence_and_leakage": {
+    "leakage_audit_base": {
+      "leakage_free": true,
+      "leaked_columns": [],
+      "temporal_violations": 0,
+      "splits_disjoint": true,
+      "issues": []
+    },
+    "split_scenario_check": {
+      "disjoint": true,
+      "split_counts": {
+        "ood_test": 610,
+        "pilot": 610,
+        "test": 1464,
+        "train": 6832,
+        "val": 1464
+      },
+      "split_scenarios": {
+        "ood_test": 10,
+        "pilot": 10,
+        "test": 24,
+        "train": 112,
+        "val": 24
+      },
+      "overlaps": {}
+    },
+    "run_id_overlaps": {
+      "ood_test__pilot": 0,
+      "ood_test__test": 0,
+      "ood_test__train": 0,
+      "ood_test__val": 0,
+      "pilot__test": 0,
+      "pilot__train": 0,
+      "pilot__val": 0,
+      "test__train": 0,
+      "test__val": 0,
+      "train__val": 0
+    },
+    "observation_id_overlaps": {
+      "ood_test__pilot": 0,
+      "ood_test__test": 0,
+      "ood_test__train": 0,
+      "ood_test__val": 0,
+      "pilot__test": 0,
+      "pilot__train": 0,
+      "pilot__val": 0,
+      "test__train": 0,
+      "test__val": 0,
+      "train__val": 0
+    },
+    "counterfactual_state_overlaps": {
+      "ood_test__pilot": 0,
+      "ood_test__test": 0,
+      "ood_test__train": 0,
+      "ood_test__val": 0,
+      "pilot__test": 0,
+      "pilot__train": 0,
+      "pilot__val": 0,
+      "test__train": 0,
+      "test__val": 0,
+      "train__val": 0
+    },
+    "seed_stream_overlaps": {
+      "ood_test__pilot": 0,
+      "ood_test__test": 0,
+      "ood_test__train": 0,
+      "ood_test__val": 0,
+      "pilot__test": 0,
+      "pilot__train": 16,
+      "pilot__val": 0,
+      "test__train": 0,
+      "test__val": 0,
+      "train__val": 0
+    },
+    "workload_profile_types_shared_intentionally": {
+      "ood_test__pilot": [
+        "high_conflict",
+        "recovery",
+        "sudden_spike"
+      ],
+      "ood_test__test": [
+        "bursty",
+        "high_conflict",
+        "sudden_spike"
+      ],
+      "ood_test__train": [
+        "bursty",
+        "high_conflict",
+        "recovery",
+        "sudden_spike"
+      ],
+      "ood_test__val": [
+        "bursty",
+        "high_conflict",
+        "recovery",
+        "sudden_spike"
+      ],
+      "pilot__test": [
+        "high_conflict",
+        "hotspot",
+        "sudden_spike",
+        "time_varying",
+        "uniform"
+      ],
+      "pilot__train": [
+        "high_conflict",
+        "hotspot",
+        "recovery",
+        "sudden_spike",
+        "time_varying",
+        "uniform"
+      ],
+      "pilot__val": [
+        "high_conflict",
+        "hotspot",
+        "recovery",
+        "sudden_spike",
+        "time_varying",
+        "uniform"
+      ],
+      "test__train": [
+        "bursty",
+        "constant",
+        "gradual_ramp",
+        "high_conflict",
+        "hotspot",
+        "sudden_spike",
+        "time_varying",
+        "uniform"
+      ],
+      "test__val": [
+        "bursty",
+        "constant",
+        "gradual_ramp",
+        "high_conflict",
+        "hotspot",
+        "sudden_spike",
+        "time_varying",
+        "uniform"
+      ],
+      "train__val": [
+        "bursty",
+        "constant",
+        "gradual_ramp",
+        "high_conflict",
+        "hotspot",
+        "recovery",
+        "sudden_spike",
+        "time_varying",
+        "uniform"
+      ]
+    },
+    "workload_profile_note": "Workload profile category names (e.g., bursty, hotspot) intentionally appear across splits so models generalise across unseen scenarios/seeds of each regime. scenario_id, run_id, observation_id, and counterfactual state keys are strictly disjoint across ALL splits. Raw integer seed streams are strictly disjoint across train, val, test, ood_test, and ood_multiclass; however, pilot (seed_start=900, stride=17 -> max 1059) overlaps numerically with train (seed_start=1000) on 16 integer seeds (pilot is excluded from training/CV/testing).",
+    "timestamp_availability_checks": {
+      "window_start_le_end": 0,
+      "window_end_eq_pred_time": 0,
+      "pred_time_le_horizon_start": 0,
+      "horizon_start_lt_end": 0,
+      "future_cols_in_primary6": [],
+      "future_cols_in_extended18": []
+    },
+    "timestamps_strictly_causal": true,
+    "all_independence_checks_passed": false
+  },
+  "counterfactual_audit": {
+    "total_action_outcome_rows": 30240,
+    "unique_pre_action_states": 3780,
+    "expected_actions_per_state": 8,
+    "action_count_mismatches": 0,
+    "inconsistent_pre_action_states": 0,
+    "all_pre_action_states_equivalent": true,
+    "pre_action_state_manifest_sha256": "df03b71d183ec4da9944b206d4c0a13220c4da9e5ce9ac91a9c066f535a57c42",
+    "sample_pre_action_state_hashes": [
+      {
+        "state_key": "ood_test_scn_0000_w0",
+        "pre_action_state_hash": "07af46010ed0d904b8809793cbb80ea7feb2dcc5e16cc5202e542cad3f6c3ae0"
+      },
+      {
+        "state_key": "ood_test_scn_0000_w3",
+        "pre_action_state_hash": "186eee1c8b76b0bb8d6bf3ec8f7333ea80b0ccd9899ce71161c143156e68dcc0"
+      },
+      {
+        "state_key": "ood_test_scn_0000_w6",
+        "pre_action_state_hash": "bb74aaab0ae8fb3695766c7bee57248cdeab8aaf4f1fb8a5a26a6228113f7db0"
+      },
+      {
+        "state_key": "ood_test_scn_0000_w9",
+        "pre_action_state_hash": "488c5ec7bf6f5e641af0c36577d1b655401dccfea2670b38a1c6c448efae1e9b"
+      },
+      {
+        "state_key": "ood_test_scn_0000_w12",
+        "pre_action_state_hash": "605376a8b932b2d313caa3024056c72889e0cc8a234a49aa4dcec436a897aab4"
+      }
+    ],
+    "contains_executed_ledger_state_root": false,
+    "ledger_vs_surrogate_statement": "Dataset B counterfactual rows are generated by a calibrated surrogate model evaluating feasibility/performance equations rather than executing 30,240 full Ed25519 ledger replays. Therefore, cryptographic ledger state consistency is NOT claimed for surrogate rows; actual ledger state equivalence is verified strictly in real Phase 1-4 simulator runs."
+  },
+  "pareto_audit": {
+    "total_rows_audited": 30240,
+    "unique_states_audited": 3780,
+    "original_pareto_count": 15153,
+    "recomputed_pareto_count": 15153,
+    "mismatches_vs_original": 0,
+    "exact_match": true,
+    "pareto_share_pct": 50.11,
+    "mean_frontier_size_per_8_actions": 4.009,
+    "min_frontier_size": 2,
+    "max_frontier_size": 5,
+    "per_action_summary": [
+      {
+        "action_id": "A0_SEQ_LOW",
+        "total_rows": 3780,
+        "original_pareto_rows": 2237,
+        "recomputed_pareto_rows": 2237,
+        "mean_dominated_by": 2.311111111111111,
+        "mean_objective_score": 0.3895989828042328,
+        "pareto_rate_pct": 59.18,
+        "record_type": "action_summary"
+      },
+      {
+        "action_id": "A1_BAL_P1_Z1",
+        "total_rows": 3780,
+        "original_pareto_rows": 0,
+        "recomputed_pareto_rows": 0,
+        "mean_dominated_by": 2.2412698412698413,
+        "mean_objective_score": 0.7165941375661375,
+        "pareto_rate_pct": 0.0,
+        "record_type": "action_summary"
+      },
+      {
+        "action_id": "A2_BAL_P1_Z6",
+        "total_rows": 3780,
+        "original_pareto_rows": 3564,
+        "recomputed_pareto_rows": 3564,
+        "mean_dominated_by": 0.10396825396825397,
+        "mean_objective_score": 0.7586828912698412,
+        "pareto_rate_pct": 94.29,
+        "record_type": "action_summary"
+      },
+      {
+        "action_id": "A3_HIGH_P1_Z1",
+        "total_rows": 3780,
+        "original_pareto_rows": 989,
+        "recomputed_pareto_rows": 989,
+        "mean_dominated_by": 1.474074074074074,
+        "mean_objective_score": 0.6810184407407408,
+        "pareto_rate_pct": 26.16,
+        "record_type": "action_summary"
+      },
+      {
+        "action_id": "A4_HIGH_P1_Z6",
+        "total_rows": 3780,
+        "original_pareto_rows": 742,
+        "recomputed_pareto_rows": 742,
+        "mean_dominated_by": 2.237037037037037,
+        "mean_objective_score": 0.6585232182539682,
+        "pareto_rate_pct": 19.63,
+        "record_type": "action_summary"
+      },
+      {
+        "action_id": "A5_MAX_BATCH_Z9",
+        "total_rows": 3780,
+        "original_pareto_rows": 3780,
+        "recomputed_pareto_rows": 3780,
+        "mean_dominated_by": 0.0,
+        "mean_objective_score": 0.4837395931216931,
+        "pareto_rate_pct": 100.0,
+        "record_type": "action_summary"
+      },
+      {
+        "action_id": "A6_PAR_STATE_P3",
+        "total_rows": 3780,
+        "original_pareto_rows": 2564,
+        "recomputed_pareto_rows": 2564,
+        "mean_dominated_by": 0.4785714285714286,
+        "mean_objective_score": 0.7145210187830688,
+        "pareto_rate_pct": 67.83,
+        "record_type": "action_summary"
+      },
+      {
+        "action_id": "A7_NO_L2_PAR_P1",
+        "total_rows": 3780,
+        "original_pareto_rows": 1277,
+        "recomputed_pareto_rows": 1277,
+        "mean_dominated_by": 1.9875661375661375,
+        "mean_objective_score": 0.6234109407407408,
+        "pareto_rate_pct": 33.78,
+        "record_type": "action_summary"
+      }
+    ],
+    "interpretation": "15,153 / 30,240 (50.11%) rows are non-dominated because 4 objectives (max TPS, max delivery, min latency, min traffic) are evaluated across only 8 discrete actions. A5_MAX_BATCH_Z9 is non-dominated in 100% of states (minimum traffic via zlib-9 + fanout=2), while A1_BAL_P1_Z1 is strictly dominated in 100% of states (0% Pareto-optimal)."
+  },
+  "six_feature_dataset": {
+    "feature_order": [
+      "transaction_arrival_rate",
+      "mempool_size",
+      "network_latency_ms",
+      "conflict_ratio",
+      "cpu_utilisation",
+      "bandwidth_utilisation"
+    ],
+    "extended_18_feature_preserved_at": "results/phase5/splits/X_classical_*.npy",
+    "scaler_fit_split": "train_only",
+    "cv_policy": "During Phase 6 cross-validation, fit StandardScaler and QuantumAnglePreprocessor separately inside EACH training fold \u2014 never reuse this global train scaler for CV.",
+    "scaler_mean_train": [
+      3725.465293,
+      12602.55079,
+      66.57492,
+      0.422815,
+      42.788354,
+      0.023286
+    ],
+    "scaler_scale_train": [
+      4289.498523,
+      36889.546092,
+      69.892273,
+      0.329976,
+      38.431125,
+      0.033541
+    ],
+    "quantum_data_min_train": [
+      117.624058,
+      0.0,
+      4.683537,
+      0.0,
+      5.0,
+      0.000127
+    ],
+    "quantum_data_max_train": [
+      19000.0,
+      196253.76,
+      240.541618,
+      0.93819,
+      100.0,
+      0.159566
+    ],
+    "splits": {
+      "ood_test": {
+        "rows": 610,
+        "features": 6,
+        "obs_id_sha256": "453818a011a563ac4d950c81682906a97f7ef598dbfd46cf88bdab1c462ef59e",
+        "x_classical6_mean": [
+          2.91147,
+          7.19782,
+          2.26484,
+          0.9763,
+          1.48868,
+          10.1814
+        ],
+        "x_quantum6_range": [
+          0.03194,
+          3.14159
+        ]
+      },
+      "pilot": {
+        "rows": 610,
+        "features": 6,
+        "obs_id_sha256": "25b639e807a416f92da57056d9a61771a041507438e94e8b5045679fe710ccbf",
+        "x_classical6_mean": [
+          -0.08473,
+          -0.03905,
+          0.15635,
+          0.1348,
+          -0.07517,
+          -0.18732
+        ],
+        "x_quantum6_range": [
+          0.0,
+          3.14159
+        ]
+      },
+      "test": {
+        "rows": 1464,
+        "features": 6,
+        "obs_id_sha256": "b32d59913a2b58a672741a054adf0753af847ee354be169ca4d285480c6ccb5a",
+        "x_classical6_mean": [
+          0.0624,
+          -0.06124,
+          -0.00989,
+          -0.01549,
+          0.08355,
+          -0.09032
+        ],
+        "x_quantum6_range": [
+          0.0,
+          3.14159
+        ]
+      },
+      "train": {
+        "rows": 6832,
+        "features": 6,
+        "obs_id_sha256": "53c7308187a5aab860ac081919dcbcdfc8352eab903a9c1fa40b7e3c42265e49",
+        "x_classical6_mean": [
+          0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        "x_quantum6_range": [
+          0.0,
+          3.14159
+        ]
+      },
+      "val": {
+        "rows": 1464,
+        "features": 6,
+        "obs_id_sha256": "b5287b026616f6a6437080725e8a15deabaa1e2727e872e1ae3638cf060c710d",
+        "x_classical6_mean": [
+          0.0562,
+          -0.07037,
+          -0.0179,
+          -0.00972,
+          0.08574,
+          -0.01036
+        ],
+        "x_quantum6_range": [
+          0.0,
+          3.14159
+        ]
+      }
+    }
+  },
+  "operational_labels": {
+    "calibration_split": "pilot_only",
+    "pilot_future_wait_ms_quantiles": {
+      "0.5": 14.229,
+      "0.75": 55.81,
+      "0.9": 295.784
+    },
+    "pilot_future_queue_growth_quantiles": {
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "0.9": 0.8
+    },
+    "thresholds": {
+      "low_rule": "future_wait_time_ms <= 25.0 AND future_queue_growth <= 0.0",
+      "high_rule": "future_wait_time_ms >= 100.0 OR future_queue_growth >= 100.0",
+      "moderate_rule": "otherwise",
+      "balanced_forced": false
+    },
+    "overall_agreement_rate": 0.6809,
+    "overall_cohen_kappa": 0.5231,
+    "overall_quantile_counts": {
+      "high": 4167,
+      "low": 3466,
+      "moderate": 3347
+    },
+    "overall_operational_counts": {
+      "low": 5782,
+      "high": 2981,
+      "moderate": 2217
+    },
+    "confusion_matrix_quantile_rows_vs_operational_cols": {
+      "high": {
+        "high": 2981,
+        "low": 0,
+        "moderate": 0
+      },
+      "low": {
+        "high": 0,
+        "low": 3465,
+        "moderate": 2317
+      },
+      "moderate": {
+        "high": 1186,
+        "low": 1,
+        "moderate": 1030
+      }
+    }
+  },
+  "ood_multiclass": {
+    "name": "ood_multiclass",
+    "purpose": "Independent multi-class OOD generalisation set covering unseen workload/network parameter values; kept separate from frozen Phase 5 partitions.",
+    "extreme_stress_test_preserved": "results/phase5/splits/congestion_ood_test.csv (10 scenarios, 610 rows, 100% high)",
+    "seed_family": "9000+ (disjoint from 900, 1000, 3000, 5000, 7000)",
+    "scenario_count": 24,
+    "row_count": 1464,
+    "unseen_values_used": {
+      "arrival_rates_tps": [
+        400.0,
+        900.0,
+        1800.0,
+        3200.0,
+        6200.0,
+        12500.0
+      ],
+      "nodes": [
+        15,
+        35,
+        75
+      ],
+      "bandwidths_mbps": [
+        3.0,
+        15.0,
+        35.0,
+        75.0
+      ],
+      "delays_ms": [
+        8.0,
+        35.0,
+        75.0,
+        130.0
+      ],
+      "loss_probs": [
+        0.005,
+        0.025
+      ],
+      "avg_degree_non_ring": 6,
+      "conflict_targets_pct": [
+        15.0,
+        40.0,
+        65.0
+      ]
+    },
+    "quantile_class_distribution": {
+      "moderate": 784,
+      "high": 384,
+      "low": 296
+    },
+    "operational_class_distribution": {
+      "low": 847,
+      "high": 384,
+      "moderate": 233
+    },
+    "dataset_sha256": "a8f7e7e7c0e2e0ba05cf1263ec59494eb0edfba62cd42b7bd644cea974ea0037",
+    "scenarios_sha256": "219fc57a03b9146f28eea362f2698dd2526b52ed1427e51c9bba5b91f887fbe1",
+    "generated_utc": "2026-12-29T09:52:04.197959+00:00"
+  },
+  "surrogate_validation": {
+    "dev_run_count": 8,
+    "holdout_run_count": 6,
+    "all_real_runs_integrity_ok": true,
+    "all_real_runs_supply_conserved": true,
+    "baseline_metrics": {
+      "dev": {
+        "tps": {
+          "mae": 528.062,
+          "rmse": 611.146,
+          "mape_pct": 8.32,
+          "bias": 177.53
+        },
+        "prop_ms": {
+          "mae": 179.611,
+          "rmse": 248.303,
+          "mape_pct": 41.95,
+          "bias": -178.819
+        },
+        "traffic_per_unit": {
+          "mae": 1768316.35,
+          "rmse": 2039827.99,
+          "mape_pct": 88.64,
+          "bias": -1768316.35
+        },
+        "compression": {
+          "mae": 0.212,
+          "rmse": 0.296,
+          "mape_pct": 6.67,
+          "bias": -0.212
+        },
+        "delivery": {
+          "mae": 0.004,
+          "rmse": 0.006,
+          "mape_pct": 0.4,
+          "bias": -0.003
+        }
+      },
+      "holdout": {
+        "tps": {
+          "mae": 901.408,
+          "rmse": 1002.431,
+          "mape_pct": 11.46,
+          "bias": -901.408
+        },
+        "prop_ms": {
+          "mae": 269.423,
+          "rmse": 361.779,
+          "mape_pct": 57.54,
+          "bias": -269.423
+        },
+        "traffic_per_unit": {
+          "mae": 1928995.117,
+          "rmse": 2102023.827,
+          "mape_pct": 91.29,
+          "bias": -1928995.117
+        },
+        "compression": {
+          "mae": 0.065,
+          "rmse": 0.106,
+          "mape_pct": 2.48,
+          "bias": -0.065
+        },
+        "delivery": {
+          "mae": 0.005,
+          "rmse": 0.009,
+          "mape_pct": 0.49,
+          "bias": 0.002
+        }
+      }
+    },
+    "recalibration_triggered_on_dev": true,
+    "v2_dev_only_scale_factors": {
+      "tps_scale": 0.985,
+      "prop_scale": 1.8659,
+      "traffic_scale": 11.2129
+    },
+    "v2_holdout_metrics": {
+      "tps": {
+        "mae": 1004.317,
+        "rmse": 1111.81,
+        "mape_pct": 12.78,
+        "bias": -1004.317
+      },
+      "prop_ms": {
+        "mae": 127.873,
+        "rmse": 209.745,
+        "mape_pct": 21.74,
+        "bias": -125.913
+      },
+      "traffic_per_unit": {
+        "mae": 161759.333,
+        "rmse": 177920.572,
+        "mape_pct": 7.64,
+        "bias": -59055.0
+      }
+    }
+  },
+  "nested_subsets": {
+    "schema_version": "1.0",
+    "generated_utc": "2026-12-29T09:52:07.576813+00:00",
+    "source_split": "train_only (112 scenarios, 6,832 rows)",
+    "nesting_verified": true,
+    "nesting_relation": "train_250 \u2282 train_500 \u2282 train_1000 \u2282 train_2000 \u2282 train",
+    "sampling_strategy": "Seeded (6100) round-robin across all 112 train scenarios stratified by quantile congestion class.",
+    "subsets": {
+      "train_250": {
+        "rows": 250,
+        "unique_scenarios": 112,
+        "class_counts": {
+          "moderate": 97,
+          "low": 95,
+          "high": 58
+        },
+        "observation_ids_sha256": "fbbbda68f9be94cf266639cb80d65463ecdcc28a654b8f9a48bb0bdd089b167a",
+        "file_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\subsets\\train_subset_250.csv",
+        "file_sha256": "39db9dcfdbfb6fd5a508b90f07058410e1362b14ceda2d8426076c75396d2709"
+      },
+      "train_500": {
+        "rows": 500,
+        "unique_scenarios": 112,
+        "class_counts": {
+          "moderate": 229,
+          "low": 141,
+          "high": 130
+        },
+        "observation_ids_sha256": "fcda557c88fbb6258498a9ed0be1e17230ac0433c3cf0ac4a3137c0c0a4cea07",
+        "file_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\subsets\\train_subset_500.csv",
+        "file_sha256": "0c61d298a0ca69ba36440ef09ffbc41215f9d15861b255330762b941d3c1275f"
+      },
+      "train_1000": {
+        "rows": 1000,
+        "unique_scenarios": 112,
+        "class_counts": {
+          "moderate": 431,
+          "high": 290,
+          "low": 279
+        },
+        "observation_ids_sha256": "b07cc5073901229e15a75b0274188a98a0095fc5057d6f5c031fae9edfdbaf28",
+        "file_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\subsets\\train_subset_1000.csv",
+        "file_sha256": "6b8fa752e266e6b3da5861e27ba39c31b9606a7b530aafe6704bc0e099051ce0"
+      },
+      "train_2000": {
+        "rows": 2000,
+        "unique_scenarios": 112,
+        "class_counts": {
+          "moderate": 790,
+          "high": 655,
+          "low": 555
+        },
+        "observation_ids_sha256": "2a1be1a5b4fa8550bcbebc8fc57374ef0e9a8373f17989551673b05c5bfb284b",
+        "file_path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\subsets\\train_subset_2000.csv",
+        "file_sha256": "b86f81b94d58d28ae5cd30b48c76be3945008dbf23df2e7657423ce5211d2e19"
+      }
+    },
+    "reserved_test_partitions": {
+      "test": {
+        "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\splits\\congestion_test.csv",
+        "rows": 1464,
+        "sha256": "07d427d439b3f25836b68f6acede367e5170ef8d771c79dcbd254a8a3da41668",
+        "status": "RESERVED_DO_NOT_USE_FOR_MODEL_SELECTION"
+      },
+      "ood_test": {
+        "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\splits\\congestion_ood_test.csv",
+        "rows": 610,
+        "sha256": "2d995101abfdf1c7755f0aed1227f18bc4efdf60ed4f20c219a6884c19c9e0d0",
+        "status": "RESERVED_DO_NOT_USE_FOR_MODEL_SELECTION"
+      },
+      "ood_multiclass": {
+        "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\ood_multiclass\\ood_multiclass_dataset.csv",
+        "rows": 1464,
+        "sha256": "a8f7e7e7c0e2e0ba05cf1263ec59494eb0edfba62cd42b7bd644cea974ea0037",
+        "status": "RESERVED_DO_NOT_USE_FOR_MODEL_SELECTION"
+      }
+    }
+  },
+  "generated_figures": [
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig11_quantile_vs_operational_labels.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig11_quantile_vs_operational_labels.pdf",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig12_ood_extreme_vs_multiclass.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig12_ood_extreme_vs_multiclass.pdf",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig13_surrogate_vs_actual_validation.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig13_surrogate_vs_actual_validation.pdf",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig14_pareto_frontier_audit.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig14_pareto_frontier_audit.pdf",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig15_nested_subset_balance.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase5\\v2_corrected\\figures\\fig15_nested_subset_balance.pdf"
+  ]
+}

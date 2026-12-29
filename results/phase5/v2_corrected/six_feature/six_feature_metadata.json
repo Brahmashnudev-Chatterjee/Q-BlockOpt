@@ -1,0 +1,132 @@
+{
+  "feature_order": [
+    "transaction_arrival_rate",
+    "mempool_size",
+    "network_latency_ms",
+    "conflict_ratio",
+    "cpu_utilisation",
+    "bandwidth_utilisation"
+  ],
+  "extended_18_feature_preserved_at": "results/phase5/splits/X_classical_*.npy",
+  "scaler_fit_split": "train_only",
+  "cv_policy": "During Phase 6 cross-validation, fit StandardScaler and QuantumAnglePreprocessor separately inside EACH training fold \u2014 never reuse this global train scaler for CV.",
+  "scaler_mean_train": [
+    3725.465293,
+    12602.55079,
+    66.57492,
+    0.422815,
+    42.788354,
+    0.023286
+  ],
+  "scaler_scale_train": [
+    4289.498523,
+    36889.546092,
+    69.892273,
+    0.329976,
+    38.431125,
+    0.033541
+  ],
+  "quantum_data_min_train": [
+    117.624058,
+    0.0,
+    4.683537,
+    0.0,
+    5.0,
+    0.000127
+  ],
+  "quantum_data_max_train": [
+    19000.0,
+    196253.76,
+    240.541618,
+    0.93819,
+    100.0,
+    0.159566
+  ],
+  "splits": {
+    "ood_test": {
+      "rows": 610,
+      "features": 6,
+      "obs_id_sha256": "453818a011a563ac4d950c81682906a97f7ef598dbfd46cf88bdab1c462ef59e",
+      "x_classical6_mean": [
+        2.91147,
+        7.19782,
+        2.26484,
+        0.9763,
+        1.48868,
+        10.1814
+      ],
+      "x_quantum6_range": [
+        0.03194,
+        3.14159
+      ]
+    },
+    "pilot": {
+      "rows": 610,
+      "features": 6,
+      "obs_id_sha256": "25b639e807a416f92da57056d9a61771a041507438e94e8b5045679fe710ccbf",
+      "x_classical6_mean": [
+        -0.08473,
+        -0.03905,
+        0.15635,
+        0.1348,
+        -0.07517,
+        -0.18732
+      ],
+      "x_quantum6_range": [
+        0.0,
+        3.14159
+      ]
+    },
+    "test": {
+      "rows": 1464,
+      "features": 6,
+      "obs_id_sha256": "b32d59913a2b58a672741a054adf0753af847ee354be169ca4d285480c6ccb5a",
+      "x_classical6_mean": [
+        0.0624,
+        -0.06124,
+        -0.00989,
+        -0.01549,
+        0.08355,
+        -0.09032
+      ],
+      "x_quantum6_range": [
+        0.0,
+        3.14159
+      ]
+    },
+    "train": {
+      "rows": 6832,
+      "features": 6,
+      "obs_id_sha256": "53c7308187a5aab860ac081919dcbcdfc8352eab903a9c1fa40b7e3c42265e49",
+      "x_classical6_mean": [
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "x_quantum6_range": [
+        0.0,
+        3.14159
+      ]
+    },
+    "val": {
+      "rows": 1464,
+      "features": 6,
+      "obs_id_sha256": "b5287b026616f6a6437080725e8a15deabaa1e2727e872e1ae3638cf060c710d",
+      "x_classical6_mean": [
+        0.0562,
+        -0.07037,
+        -0.0179,
+        -0.00972,
+        0.08574,
+        -0.01036
+      ],
+      "x_quantum6_range": [
+        0.0,
+        3.14159
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "calibration_split": "pilot_only",
+  "pilot_future_wait_ms_quantiles": {
+    "0.5": 14.229,
+    "0.75": 55.81,
+    "0.9": 295.784
+  },
+  "pilot_future_queue_growth_quantiles": {
+    "0.5": 0.0,
+    "0.75": 0.0,
+    "0.9": 0.8
+  },
+  "thresholds": {
+    "low_rule": "future_wait_time_ms <= 25.0 AND future_queue_growth <= 0.0",
+    "high_rule": "future_wait_time_ms >= 100.0 OR future_queue_growth >= 100.0",
+    "moderate_rule": "otherwise",
+    "balanced_forced": false
+  },
+  "overall_agreement_rate": 0.6809,
+  "overall_cohen_kappa": 0.5231,
+  "overall_quantile_counts": {
+    "high": 4167,
+    "low": 3466,
+    "moderate": 3347
+  },
+  "overall_operational_counts": {
+    "low": 5782,
+    "high": 2981,
+    "moderate": 2217
+  },
+  "confusion_matrix_quantile_rows_vs_operational_cols": {
+    "high": {
+      "high": 2981,
+      "low": 0,
+      "moderate": 0
+    },
+    "low": {
+      "high": 0,
+      "low": 3465,
+      "moderate": 2317
+    },
+    "moderate": {
+      "high": 1186,
+      "low": 1,
+      "moderate": 1030
+    }
+  }
+}
