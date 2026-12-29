@@ -47,18 +47,26 @@ datasets/simulation/*
 !datasets/simulation/phase1/
 datasets/simulation/phase1/*.jsonl
 !datasets/simulation/phase1/workload_manifest.json
+!datasets/simulation/phase2/
+datasets/simulation/phase2/*.jsonl
+!datasets/simulation/phase2/workload_manifest.json
 *.db
 *.sqlite
 *.sqlite3
 
-# Generated experiment outputs (keep Phase 0 & Phase 1 tracked outputs)
+# Generated experiment outputs (keep Phase 0, 1 & 2 tracked outputs)
 results/*
 !results/logs/
 !results/phase0/
 !results/phase1/
+!results/phase2/
 results/logs/*
 !results/logs/.gitkeep
 !results/phase0/**
 !results/phase1/**
+!results/phase2/**
 results/phase1/logs/*.log
 results/phase1/raw/transaction_latency.csv
+results/phase2/logs/*.log
+results/phase2/raw/transaction_latency.csv
+results/phase2/batches/*.bin
