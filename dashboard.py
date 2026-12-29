@@ -23,6 +23,7 @@ P3_DIR = PROJECT_ROOT / "results" / "phase3"
 P4_DIR = PROJECT_ROOT / "results" / "phase4"
 P5_DIR = PROJECT_ROOT / "results" / "phase5"
 P6_DIR = PROJECT_ROOT / "results" / "phase6"
+P6C_DIR = P6_DIR / "phase6c"
 P5_PROC_DIR = PROJECT_ROOT / "datasets" / "processed" / "phase5"
 ML_WIN_PATH = PROJECT_ROOT / "datasets" / "simulation" / "phase4" / "ml_observation_windows.csv"
 
@@ -369,10 +370,90 @@ def _page_phase6_inference() -> None:
             st.json({"decision_scores": out["decision_scores"], "model_metadata": {"val_macro_f1": info.get("val_macro_f1"), "sha256": info.get("sha256", "")[:16]}})
 
 
+def _page_p6c_tuning() -> None:
+    st.header("Hyperparameter Optimisation Laboratory (Development / Validation)")
+    p = P6C_DIR / "default_vs_tuned.csv"
+    if not p.exists():
+        st.warning("Run Phase 6C tuning first.")
+        return
+    st.dataframe(pd.read_csv(p), use_container_width=True, hide_index=True)
+
+
+def _page_p6c_dvt() -> None:
+    st.header("Default versus Tuned Models (Development / Validation)")
+    p = P6C_DIR / "default_vs_tuned.csv"
+    if not p.exists():
+        st.warning("No default_vs_tuned.csv found.")
+        return
+    df = pd.read_csv(p)
+    st.plotly_chart(px.bar(df.melt(id_vars="model", value_vars=["default_val_macro_f1", "tuned_val_macro_f1"]), x="model", y="value", color="variable", barmode="group", title="Default vs Tuned Validation Macro F1 (Not Final Test)", template="plotly_dark"), use_container_width=True)
+
+
+def _page_p6c_subsets() -> None:
+    st.header("Matched Training-Size Explorer (Nested Subsets — Val Split)")
+    p = P6C_DIR / "matched_subset_results.csv"
+    if not p.exists():
+        st.warning("No matched_subset_results.csv found.")
+        return
+    df = pd.read_csv(p)
+    sel = st.multiselect("Models", sorted(df["model"].unique()), default=sorted(df["model"].unique()))
+    st.plotly_chart(px.line(df[df["model"].isin(sel)], x="train_size", y="val_macro_f1", color="model", log_x=True, markers=True, template="plotly_dark"), use_container_width=True)
+    st.dataframe(df[df["model"].isin(sel)], use_container_width=True, hide_index=True)
+
+
+def _page_p6c_ablation() -> None:
+    st.header("Feature Importance and Ablation (Development / Validation)")
+    mode = st.radio("Experiment", ["Leave-One-Out (6 Primary)", "6 vs 18 Features", "Operational Label Sensitivity"], horizontal=True)
+    fmap = {"Leave-One-Out (6 Primary)": "feature_ablation_results.csv", "6 vs 18 Features": "extended_18_feature_results.csv", "Operational Label Sensitivity": "operational_label_sensitivity.csv"}
+    p = P6C_DIR / fmap[mode]
+    st.dataframe(pd.read_csv(p), use_container_width=True, hide_index=True) if p.exists() else st.warning(f"Missing {p.name}")
+
+
+def _page_p6c_calibration() -> None:
+    st.header("Probability Calibration (Group-Safe Sigmoid & Isotonic — Val Split)")
+    p = P6C_DIR / "calibration_results.csv"
+    if not p.exists():
+        st.warning("No calibration_results.csv found.")
+        return
+    df = pd.read_csv(p)
+    m = st.selectbox("Calibration Metric", ["log_loss", "brier_multiclass", "ece", "classwise_ece", "macro_f1", "high_recall"])
+    st.plotly_chart(px.bar(df.dropna(subset=[m]), x="model", y=m, color="calibration", barmode="group", title=f"{m} by Calibration Method (Val Split)", template="plotly_dark"), use_container_width=True)
+    st.dataframe(df, use_container_width=True, hide_index=True)
+
+
+def _page_p6c_robustness() -> None:
+    st.header("Robustness Analysis (Noise, Missing, Delayed & Dev Stress — Val Split)")
+    tab = st.radio("Perturbation", ["Measurement Noise", "Missing Telemetry", "Delayed Telemetry", "Dev Stress (seed 30000+)"], horizontal=True)
+    if tab == "Measurement Noise" and (P6C_DIR / "robustness_results.csv").exists():
+        df = pd.read_csv(P6C_DIR / "robustness_results.csv")
+        st.plotly_chart(px.line(df, x="noise_level_pct", y="macro_f1", color="model", markers=True, template="plotly_dark"), use_container_width=True)
+    elif tab == "Missing Telemetry" and (P6C_DIR / "missing_telemetry_results.csv").exists():
+        df = pd.read_csv(P6C_DIR / "missing_telemetry_results.csv")
+        pat = st.selectbox("Pattern", sorted(df["pattern"].unique()))
+        st.plotly_chart(px.line(df[df["pattern"] == pat], x="target_missing_pct", y="macro_f1", color="model", markers=True, template="plotly_dark"), use_container_width=True)
+    elif tab == "Delayed Telemetry" and (P6C_DIR / "delayed_telemetry_results.csv").exists():
+        df = pd.read_csv(P6C_DIR / "delayed_telemetry_results.csv")
+        st.plotly_chart(px.line(df, x="delay_windows", y="common_macro_f1", color="model", markers=True, template="plotly_dark"), use_container_width=True)
+    elif (P6C_DIR / "development_stress_results.csv").exists():
+        df = pd.read_csv(P6C_DIR / "development_stress_results.csv")
+        st.plotly_chart(px.bar(df, x="model", y="macro_f1", color="model", title="Dev Stress Shift (NOT Final OOD)", template="plotly_dark"), use_container_width=True)
+
+
+def _page_p6c_pareto() -> None:
+    st.header("Classical Model Pareto Frontier (Development / Validation)")
+    p = P6C_DIR / "classical_model_pareto.csv"
+    if not p.exists():
+        st.warning("No classical_model_pareto.csv found.")
+        return
+    df = pd.read_csv(p)
+    st.plotly_chart(px.scatter(df, x="single_latency_median_ms", y="macro_f1", color="is_pareto_optimal", hover_data=["model", "high_recall", "log_loss", "noise10_macro_f1", "file_size_kb"], log_x=True, size="high_recall", title="Classical Pareto Frontier (Not Final Test)", template="plotly_dark"), use_container_width=True)
+    st.dataframe(df, use_container_width=True, hide_index=True)
+
+
 def _page_figures() -> None:
     st.header("Publication Figures Gallery")
-    choice = st.radio("Phase", ["Phase 6B", "Phase 5", "Phase 4", "Phase 3", "Phase 2", "Phase 1"], horizontal=True)
-    fmap = {"Phase 6B": P6_DIR, "Phase 5": P5_DIR, "Phase 4": P4_DIR, "Phase 3": P3_DIR, "Phase 2": P2_DIR, "Phase 1": P1_DIR}
+    choice = st.radio("Phase", ["Phase 6C", "Phase 6B", "Phase 5", "Phase 4", "Phase 3", "Phase 2", "Phase 1"], horizontal=True)
+    fmap = {"Phase 6C": P6C_DIR, "Phase 6B": P6_DIR, "Phase 5": P5_DIR, "Phase 4": P4_DIR, "Phase 3": P3_DIR, "Phase 2": P2_DIR, "Phase 1": P1_DIR}
     pngs = sorted((fmap[choice] / "figures").glob("*.png"))
     cols = st.columns(2)
     for i, p in enumerate(pngs):
@@ -383,9 +464,16 @@ def main() -> None:
     st.set_page_config(page_title="Q-BlockOpt | Blockchain Research Laboratory", layout="wide")
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
     st.sidebar.title("Q-BlockOpt Lab")
-    st.sidebar.caption("Phases 1–6B · Classical ML Dev")
+    st.sidebar.caption("Phases 1–6C · Calibration & Robustness")
     pages = {
         "Overview": _page_overview,
+        "Hyperparameter Optimisation Laboratory": _page_p6c_tuning,
+        "Default versus Tuned Models": _page_p6c_dvt,
+        "Matched Training-Size Explorer": _page_p6c_subsets,
+        "Feature Importance and Ablation": _page_p6c_ablation,
+        "Probability Calibration": _page_p6c_calibration,
+        "Robustness Analysis": _page_p6c_robustness,
+        "Classical Model Pareto Frontier": _page_p6c_pareto,
         "Phase 6 Classical ML Laboratory": _page_phase6_classical_lab,
         "Development Model Comparison": _page_phase6_comparison,
         "Validation Confusion Matrix Explorer": _page_phase6_cm,

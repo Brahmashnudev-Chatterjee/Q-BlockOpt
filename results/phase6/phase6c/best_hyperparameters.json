@@ -1,0 +1,58 @@
+{
+  "search_summary": {
+    "logistic_regression": {
+      "candidates": 3,
+      "total_fits": 10
+    },
+    "decision_tree": {
+      "candidates": 12,
+      "total_fits": 37
+    },
+    "random_forest": {
+      "candidates": 12,
+      "total_fits": 37
+    },
+    "svm_rbf": {
+      "candidates": 6,
+      "total_fits": 19
+    },
+    "gradient_boosting": {
+      "candidates": 8,
+      "total_fits": 25
+    },
+    "mlp_32_16": {
+      "candidates": 4,
+      "total_fits": 13
+    }
+  },
+  "best_params": {
+    "logistic_regression": {
+      "C": 10.0
+    },
+    "decision_tree": {
+      "max_depth": 4,
+      "min_samples_leaf": 10
+    },
+    "random_forest": {
+      "n_estimators": 150,
+      "max_depth": 8,
+      "min_samples_leaf": 3
+    },
+    "svm_rbf": {
+      "C": 5.0,
+      "gamma": "scale"
+    },
+    "gradient_boosting": {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 2
+    },
+    "mlp_32_16": {
+      "hidden_layer_sizes": [
+        32,
+        16
+      ],
+      "alpha": 0.001
+    }
+  }
+}

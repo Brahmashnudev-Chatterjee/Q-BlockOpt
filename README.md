@@ -13,7 +13,20 @@
 - **Phase 4 (G4 / G5):** Discrete-event P2P network communication optimisation (`N0–N4`), integrated 6-group comparison (`G1–G5`), and causal ML observation-window feature logging (v2 corrected with exact payload sizing and Pareto frontier analysis).
 - **Phase 5–6A (Datasets & Audit):** Stratified reproducible ML datasets, audit, `pilot_v2_indep` independent seed namespace (`20000+`), dev-calibrated Dataset B v2 surrogate propagation, operational SLA labels, `ood_multiclass`, and nested frozen training subsets.
 - **Phase 6B (Classical ML Development):** 2 reference baselines (`dummy_majority`, `causal_persistence`) + 6 principal classical models (`logistic_regression`, `decision_tree`, `random_forest`, `svm_rbf`, `gradient_boosting`, `mlp_32_16`) evaluated with 5-fold `StratifiedGroupKFold` CV and validation split ONLY. **Reserved test sets untouched; ZERO quantum models trained.**
-- **Phases 6C–7:** Hyperparameter tuning, 18-feature ablation, 6-qubit VQC & QSVM, adaptive controller (*Planned*).
+- **Phase 6C (Tuning, Ablation, Calibration & Robustness):** Real grouped hyperparameter tuning, nested matched subsets, 18-feature ablation, operational-label sensitivity, group-safe sigmoid/isotonic calibration (incl. SVM), noise/missing/delayed robustness, `30000+` dev stress shift, 1,000-replicate scenario bootstrap CIs, and Pareto recommendations. **Reserved test/OOD untouched; ZERO quantum models trained.**
+
+## Key Phase 6C Commands (Windows, `.venv\Scripts\python.exe`)
+
+```powershell
+cd C:\Users\User\.gemini\antigravity\scratch\Q-BlockOpt
+
+.\.venv\Scripts\python.exe main.py tune-classical --config config/phase6c.yaml
+.\.venv\Scripts\python.exe main.py benchmark-classical --matched-subsets
+.\.venv\Scripts\python.exe main.py benchmark-classical --feature-ablation
+.\.venv\Scripts\python.exe main.py benchmark-classical --robustness
+.\.venv\Scripts\python.exe main.py validate --phase 6c
+.\.venv\Scripts\python.exe -m streamlit run dashboard.py
+```
 
 ## Key Phase 6B Commands (Windows, `.venv\Scripts\python.exe`)
 

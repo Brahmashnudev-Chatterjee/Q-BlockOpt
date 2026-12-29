@@ -1,0 +1,9 @@
+model_a,model_b,n_scenarios,n_replicates,macro_f1_a,macro_f1_b,diff_a_minus_b,ci_95_low,ci_95_high,cohen_d_scenario,p_value_bootstrap,includes_zero,p_value_holm
+mlp_32_16,gradient_boosting,24,1000,0.895049,0.894681,0.000368,-0.009527,0.009945,0.1333,0.962,True,1.0
+mlp_32_16,random_forest,24,1000,0.895049,0.891457,0.003592,-0.009819,0.015144,-0.231,0.616,True,1.0
+mlp_32_16,logistic_regression,24,1000,0.895049,0.878287,0.016762,-0.005347,0.045433,0.0264,0.136,True,0.68
+mlp_32_16,svm_rbf,24,1000,0.895049,0.876646,0.018403,0.000206,0.048993,0.2256,0.038,False,0.266
+mlp_32_16,decision_tree,24,1000,0.895049,0.846945,0.048104,0.013454,0.087093,0.2124,0.012,False,0.096
+gradient_boosting,logistic_regression,24,1000,0.894681,0.878287,0.016394,-0.00219,0.037751,-0.2312,0.07,True,0.42
+random_forest,logistic_regression,24,1000,0.891457,0.878287,0.01317,-0.009929,0.041744,0.1223,0.272,True,1.0
+svm_rbf,logistic_regression,24,1000,0.876646,0.878287,-0.001641,-0.034669,0.03277,-0.1281,0.898,True,1.0

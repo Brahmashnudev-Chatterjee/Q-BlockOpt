@@ -1,0 +1,6 @@
+model,label_scheme,val_macro_f1,val_accuracy,val_high_recall
+logistic_regression,operational_pilot_v2_sla,0.860243,0.885929,0.785872
+random_forest,operational_pilot_v2_sla,0.835306,0.877732,0.816777
+svm_rbf,operational_pilot_v2_sla,0.843535,0.874317,0.794702
+gradient_boosting,operational_pilot_v2_sla,0.859217,0.893443,0.807947
+mlp_32_16,operational_pilot_v2_sla,0.850231,0.881148,0.81457

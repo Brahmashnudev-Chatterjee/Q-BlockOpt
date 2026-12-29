@@ -1,0 +1,11 @@
+model,feature_set,n_features,val_macro_f1,val_high_recall,val_accuracy
+logistic_regression,6_features,6,0.878287,0.873541,0.880464
+logistic_regression,18_features,18,0.883107,0.949416,0.887978
+random_forest,6_features,6,0.891457,0.941634,0.896175
+random_forest,18_features,18,0.890179,0.931907,0.894809
+svm_rbf,6_features,6,0.876646,0.968872,0.882514
+svm_rbf,18_features,18,0.853442,0.928016,0.859973
+gradient_boosting,6_features,6,0.894681,0.961089,0.89959
+gradient_boosting,18_features,18,0.899418,0.949416,0.903689
+mlp_32_16,6_features,6,0.895049,0.968872,0.900273
+mlp_32_16,18_features,18,0.866778,0.920233,0.872951

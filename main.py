@@ -204,7 +204,39 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         ok = (not missing) and len(pngs) >= 12 and sys_ok
         print(json.dumps({"phase": "6b", "validation_passed": ok, "missing": missing, "figure_png_count": len(pngs), "quantum_free_and_no_test_access": sys_ok}, indent=2))
         return 0 if ok else 1
+    if str(args.phase).lower() == "6c":
+        r6c = PROJECT_ROOT / "results" / "phase6" / "phase6c"
+        req = [
+            r6c / "calibration_results.csv",
+            r6c / "calibration_predictions.csv",
+            r6c / "robustness_results.csv",
+            r6c / "missing_telemetry_results.csv",
+            r6c / "delayed_telemetry_results.csv",
+            r6c / "development_stress_results.csv",
+            r6c / "paired_model_comparison.csv",
+            r6c / "bootstrap_confidence_intervals.csv",
+            r6c / "classical_model_pareto.csv",
+            r6c / "reports" / "phase6c_report.md",
+            r6c / "manifests" / "phase6c_artifact_manifest.json",
+        ]
+        missing = [str(x) for x in req if not x.exists()]
+        pngs = list((r6c / "figures").glob("*.png"))
+        man_ok = False
+        if (r6c / "manifests" / "phase6c_artifact_manifest.json").exists():
+            m = json.loads((r6c / "manifests" / "phase6c_artifact_manifest.json").read_text(encoding="utf-8"))
+            man_ok = (not m.get("quantum_models_trained", True)) and all(m.get("reserved_tests_verified_untouched", {}).values())
+        ok = (not missing) and len(pngs) >= 10 and man_ok
+        print(json.dumps({"phase": "6c", "validation_passed": ok, "missing": missing, "figure_png_count": len(pngs), "quantum_free_and_reserved_intact": man_ok}, indent=2))
+        return 0 if ok else 1
     return 1
+
+
+def _cmd_tune_classical(args: argparse.Namespace) -> int:
+    from experiments.phase6c_tuning_ablation import run_tuning_and_default_vs_tuned
+
+    res = run_tuning_and_default_vs_tuned()
+    print(json.dumps({"search_summary": res["search_summary"], "best_params": res["best_params"]}, indent=2))
+    return 0
 
 
 def _cmd_train_classical(args: argparse.Namespace) -> int:
@@ -222,6 +254,27 @@ def _cmd_train_classical(args: argparse.Namespace) -> int:
 
 
 def _cmd_benchmark_classical(args: argparse.Namespace) -> int:
+    if args.matched_subsets:
+        from experiments.phase6c_tuning_ablation import run_matched_training_subsets
+
+        df = run_matched_training_subsets()
+        print(json.dumps({"matched_subsets_rows": len(df)}, indent=2))
+        return 0
+    if args.feature_ablation:
+        from experiments.phase6c_tuning_ablation import run_feature_ablation_and_extended18
+
+        print(json.dumps(run_feature_ablation_and_extended18(), indent=2))
+        return 0
+    if args.robustness:
+        from experiments.benchmark_phase6c import generate_phase6c_report, run_phase6c_suite
+        from experiments.visualisation_phase6c import generate_phase6c_figures
+
+        res = run_phase6c_suite(run_tuning=False)
+        generate_phase6c_figures()
+        rep = generate_phase6c_report()
+        print(json.dumps({"robustness_suite": True, "report": str(rep), "reserved_tests_untouched": res["reserved_tests_untouched"]}, indent=2))
+        return 0
+
     from experiments.benchmark_phase6 import run_phase6b_training
     from experiments.classical_analysis import generate_phase6b_report
     from experiments.visualisation_phase6 import generate_phase6b_figures
@@ -295,9 +348,16 @@ def build_parser() -> argparse.ArgumentParser:
     ptc.add_argument("--quick", action="store_true")
     ptc.set_defaults(func=_cmd_train_classical)
 
-    pbc = sub.add_parser("benchmark-classical", help="Run full Phase 6B classical development benchmark.")
+    pbc = sub.add_parser("benchmark-classical", help="Run Phase 6B/6C classical benchmarks.")
     pbc.add_argument("--development", action="store_true", default=True)
+    pbc.add_argument("--matched-subsets", action="store_true")
+    pbc.add_argument("--feature-ablation", action="store_true")
+    pbc.add_argument("--robustness", action="store_true")
     pbc.set_defaults(func=_cmd_benchmark_classical)
+
+    ptn = sub.add_parser("tune-classical", help="Run Phase 6C grouped hyperparameter tuning.")
+    ptn.add_argument("--config", type=str, default="config/phase6c.yaml")
+    ptn.set_defaults(func=_cmd_tune_classical)
 
     pc = sub.add_parser("compare", help="Print paired group comparisons.")
     pc.add_argument("--groups", nargs="+", required=True)

@@ -1,0 +1,7 @@
+model,split_label,stress_rows,macro_f1,balanced_accuracy,high_recall,accuracy
+logistic_regression,dev_stress_seed30000,976,0.833154,0.833042,0.907035,0.829918
+decision_tree,dev_stress_seed30000,976,0.875383,0.876909,0.964824,0.856557
+random_forest,dev_stress_seed30000,976,0.724659,0.750361,0.947236,0.752049
+svm_rbf,dev_stress_seed30000,976,0.600339,0.646416,0.972362,0.648566
+gradient_boosting,dev_stress_seed30000,976,0.901562,0.901769,0.944724,0.887295
+mlp_32_16,dev_stress_seed30000,976,0.700719,0.714418,0.90201,0.729508

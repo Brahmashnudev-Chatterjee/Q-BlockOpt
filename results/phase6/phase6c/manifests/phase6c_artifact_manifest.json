@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-29T10:46:45.925937+00:00",
+  "quantum_models_trained": false,
+  "reserved_tests_verified_untouched": {
+    "test": true,
+    "ood_test": true,
+    "ood_multiclass": true
+  },
+  "dev_stress_meta": {
+    "scenarios": 16,
+    "rows": 976,
+    "seed_namespace": "30000+",
+    "class_dist": {
+      "high": 398,
+      "moderate": 390,
+      "low": 188
+    }
+  },
+  "artifacts": {
+    "calibration_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\calibration_results.csv",
+      "size_bytes": 1782,
+      "sha256": "3e33edfc925da9c74cdfac215669c88bba5bf3c4f689bd34ffde813b5d9a4e53"
+    },
+    "calibration_predictions.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\calibration_predictions.csv",
+      "size_bytes": 1347642,
+      "sha256": "61128487fc636405b2f3be0471c82596b89c41aa923de74d6802ba08b925c0ac"
+    },
+    "robustness_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\robustness_results.csv",
+      "size_bytes": 1437,
+      "sha256": "d7dff1967a6ea521819d6479817726560f16a496e4869578295d072307a782ec"
+    },
+    "missing_telemetry_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\missing_telemetry_results.csv",
+      "size_bytes": 3996,
+      "sha256": "66ff07ba37210535379f786749e2667ec68e129cb69f162056f2e0b0f6c46d0c"
+    },
+    "delayed_telemetry_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\delayed_telemetry_results.csv",
+      "size_bytes": 1806,
+      "sha256": "98214358bd7162047c8ec47ebf6c4a501de4232351e1cb5ab27785752c723fd6"
+    },
+    "development_stress_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\development_stress_results.csv",
+      "size_bytes": 534,
+      "sha256": "9bd0b2f67e5f0bbb71d5771d868e084fc5b8e62333dd56d7ca4f5d05ea75c2a3"
+    },
+    "paired_model_comparison.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\paired_model_comparison.csv",
+      "size_bytes": 693,
+      "sha256": "8ce9d0e6c464675b2a7a378ee544540f42c89c4736018c0d5fcc56d0188cf0c5"
+    },
+    "bootstrap_confidence_intervals.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\bootstrap_confidence_intervals.csv",
+      "size_bytes": 1007,
+      "sha256": "69d738f2706710d0277b8f6a1eff1ad1cdbb92693741468a95a173d1422558f2"
+    },
+    "classical_model_pareto.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\classical_model_pareto.csv",
+      "size_bytes": 1850,
+      "sha256": "57d99a666900c30ac7975e23900f3a305dd4f322d32b716d9bd7429958a42adc"
+    },
+    "default_vs_tuned.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\default_vs_tuned.csv",
+      "size_bytes": 968,
+      "sha256": "6f808378a4b342db2dd852d072fa562a42a38fd34e0129bda8bfc67b26329ce9"
+    },
+    "matched_subset_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\matched_subset_results.csv",
+      "size_bytes": 1589,
+      "sha256": "0c1d0c305c4ff9c54101c566ab2cd60b01702783e5e2ee7759f04619a724337b"
+    },
+    "extended_18_feature_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\extended_18_feature_results.csv",
+      "size_bytes": 631,
+      "sha256": "276e232710dd825cf0e7b626658ed5ace079db5b69287bd708ff86b8b0881f52"
+    },
+    "feature_ablation_results.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\feature_ablation_results.csv",
+      "size_bytes": 1206,
+      "sha256": "5b4a69380783e88396776058b069742aecf89a98ed5fdcb87681c8841b8cb1e3"
+    },
+    "operational_label_sensitivity.csv": {
+      "path": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\results\\phase6\\phase6c\\operational_label_sensitivity.csv",
+      "size_bytes": 396,
+      "sha256": "17bb9ca291d475e73b675ac3947e10002c5c08adce0ae8b159952ea3135de628"
+    }
+  }
+}

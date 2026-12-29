@@ -1,0 +1,30 @@
+{
+  "general_congestion_prediction": {
+    "model": "mlp_32_16",
+    "val_macro_f1": 0.895049,
+    "val_high_recall": 0.968872,
+    "single_latency_median_ms": 1.056,
+    "rationale": "Highest development validation Macro F1 and strong high-congestion recall."
+  },
+  "kernel_counterpart_for_qsvm": {
+    "model": "svm_rbf",
+    "val_macro_f1": 0.876646,
+    "val_high_recall": 0.968872,
+    "single_latency_median_ms": 1.023,
+    "rationale": "Direct RBF-kernel classical counterpart to QSVM (with group-safe calibrated variant)."
+  },
+  "neural_counterpart_for_vqc": {
+    "model": "mlp_32_16",
+    "val_macro_f1": 0.895049,
+    "val_high_recall": 0.968872,
+    "single_latency_median_ms": 1.056,
+    "rationale": "Compact (32,16) neural classical counterpart to the 6-qubit VQC."
+  },
+  "low_overhead_controller_inference": {
+    "model": "mlp_32_16",
+    "val_macro_f1": 0.895049,
+    "val_high_recall": 0.968872,
+    "single_latency_median_ms": 1.056,
+    "rationale": "Best validation Macro F1 within <=1.2 ms single-observation pipeline latency budget."
+  }
+}

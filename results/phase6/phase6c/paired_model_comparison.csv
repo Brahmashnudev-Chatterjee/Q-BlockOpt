@@ -1,0 +1,9 @@
+model_a,model_b,macro_f1_a,macro_f1_b,diff_a_minus_b,cohen_d_scenario,p_value_bootstrap,p_value_holm
+mlp_32_16,gradient_boosting,0.895049,0.894681,0.000368,0.1333,0.962,1.0
+mlp_32_16,random_forest,0.895049,0.891457,0.003592,-0.231,0.616,1.0
+mlp_32_16,logistic_regression,0.895049,0.878287,0.016762,0.0264,0.136,0.68
+mlp_32_16,svm_rbf,0.895049,0.876646,0.018403,0.2256,0.038,0.266
+mlp_32_16,decision_tree,0.895049,0.846945,0.048104,0.2124,0.012,0.096
+gradient_boosting,logistic_regression,0.894681,0.878287,0.016394,-0.2312,0.07,0.42
+random_forest,logistic_regression,0.891457,0.878287,0.01317,0.1223,0.272,1.0
+svm_rbf,logistic_regression,0.876646,0.878287,-0.001641,-0.1281,0.898,1.0
