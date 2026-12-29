@@ -1,0 +1,6 @@
+fault_case,passed,details
+invalid_tx_mix_g3_p3,True,"committed=400, rejected=100"
+worker_exception_fallback,True,"fallback=True, reason=RuntimeError: SIMULATED_WORKER_EXCEPTION"
+stale_state_delta_reexecution,True,"stale=1, reexec=1"
+randomised_worker_completion_order,True,roots_equal=True
+fee_collector_sender_receiver_barrier,True,state_match=True

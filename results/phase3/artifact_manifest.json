@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-29T07:31:20.149568+00:00",
+  "artifact_count": 32,
+  "artifacts": [
+    {
+      "relative_path": "results/phase1/raw/transaction_latency.csv",
+      "size_bytes": 39268611,
+      "sha256": "1aa223043c3dee2c0a6dd569b6fc9fe3efeba9bd7d03607dbc0246016a53a8a5"
+    },
+    {
+      "relative_path": "results/phase1/logs/analyse_phase1.log",
+      "size_bytes": 366,
+      "sha256": "959749471f9f9fb1e21f4c8f3c11b1864ca62b85cdc8711ffd1a96394b56ed71"
+    },
+    {
+      "relative_path": "results/phase1/logs/benchmark_phase1.log",
+      "size_bytes": 19728,
+      "sha256": "f3d3697bfe5a72934a0429ea491a31101b75e32e1e28e9683cc803c58bbe2536"
+    },
+    {
+      "relative_path": "results/phase1/logs/pytest_phase1.log",
+      "size_bytes": 8174,
+      "sha256": "38d98c554482c4b764f7eef00982741b0e27610673ac2d79d2709b13480aec7d"
+    },
+    {
+      "relative_path": "results/phase1/logs/validate_phase1.log",
+      "size_bytes": 466,
+      "sha256": "11ecee58fc26903ad898b1410d317dd57a32eb9b1f2cffa5b3b357fbdbd5c693"
+    },
+    {
+      "relative_path": "results/phase2/raw/transaction_latency.csv",
+      "size_bytes": 43972302,
+      "sha256": "1485fd2b7375b7de38e53aefeaaff792e41d034676e8f0b3e8aea1ab48e6275a"
+    },
+    {
+      "relative_path": "results/phase2/logs/analyse_phase2.log",
+      "size_bytes": 382,
+      "sha256": "e899d3e328d95ac0891b3b9f5143a0745ebea4aa0a630cfbec9229e36520b82d"
+    },
+    {
+      "relative_path": "results/phase2/logs/benchmark_phase2.log",
+      "size_bytes": 20908,
+      "sha256": "d9cb8bb62a34ec0a0cb6ea6da3352a18f33d2b76fdc885f9a231a236fd40855d"
+    },
+    {
+      "relative_path": "results/phase2/logs/compare_phase2.log",
+      "size_bytes": 5910,
+      "sha256": "aa40614c3157834612fe083ab3439c11863d9f2d38d5c31f5fdd88195a383f87"
+    },
+    {
+      "relative_path": "results/phase2/logs/pytest_phase2.log",
+      "size_bytes": 11796,
+      "sha256": "ec99b1837f10dde59c26fcf8ce51a5373530ebca0ed5be5342744c3bc58109ba"
+    },
+    {
+      "relative_path": "results/phase2/logs/validate_phase2.log",
+      "size_bytes": 410,
+      "sha256": "5c4b0ed35f79b913f9da9bfb7a1c7ee558d4d0f7d9f92ed959bb3e8ea548b38d"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000000-da560a921631.bin",
+      "size_bytes": 21608,
+      "sha256": "149aed6a0ed1c859c207843ede6b37c560f7929154a2c2bdc59d4923742efceb"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000001-8c7dc74933c6.bin",
+      "size_bytes": 21642,
+      "sha256": "eebbd7d96222dba254a3282a4477ad8ed5c3cd54baf45b9b44734002129c3a93"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000002-01d4cfa21140.bin",
+      "size_bytes": 21685,
+      "sha256": "cad93e1fd9d98d5d6b657464d58731ef3ff5bfb39ba3a703157dd4924f32c5a5"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000003-ceadc5b7b2e1.bin",
+      "size_bytes": 21851,
+      "sha256": "93da7325f364b3476d3a10129db269003d9253d5f3934cc358c36fa4274d66cc"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000004-8a01b7b84842.bin",
+      "size_bytes": 21536,
+      "sha256": "7135542046eea2252c858f0ecc5dae1f6b1ebe76cd374ed8f13a5ef7dfbfb339"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000005-42978450fc82.bin",
+      "size_bytes": 21857,
+      "sha256": "d0cebd034d8ea9fb1dbcafe3b99b8c65ceebea0d87b0625528c7c5667adc355d"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000006-c082f2955282.bin",
+      "size_bytes": 21529,
+      "sha256": "a7af0715e59ca9b580513f52af8fbc5a4c0ff732ca1f129e65149760d74f2870"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000007-a147bf9d259e.bin",
+      "size_bytes": 21751,
+      "sha256": "32063541ca6e3886c6c33fb66761fd354c552acbd6ab61c3e2de1858f327025d"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000008-ef72bff053e3.bin",
+      "size_bytes": 21635,
+      "sha256": "79c7dfac8aab2b326495aec04198721ee68fda8295e5dbbf37448070221f10fe"
+    },
+    {
+      "relative_path": "results/phase2/batches/L2B-000009-093f369bbcd5.bin",
+      "size_bytes": 21700,
+      "sha256": "0bdff45e2ba261cb09425a993412a93c9355f38a0d85bc90ea33c49b149eb0a4"
+    },
+    {
+      "relative_path": "datasets/simulation/phase1/high_conflict_n10000_s42_constant.jsonl",
+      "size_bytes": 5272433,
+      "sha256": "619f86f5eb67a59da0236f1538da19aa308cd917239fbe32c4a4ab448a35e97f"
+    },
+    {
+      "relative_path": "datasets/simulation/phase1/hotspot_n10000_s42_constant.jsonl",
+      "size_bytes": 5254650,
+      "sha256": "e562a11bf1f03a949df4056c53fe21a8e9e729cadacc36e88e0d7d2ab3d3c36c"
+    },
+    {
+      "relative_path": "datasets/simulation/phase1/invalid_n1000_s42_constant.jsonl",
+      "size_bytes": 525709,
+      "sha256": "cdb88aa969719826632575dffb8b9b50c1c00c3714f0f85d8f696927c93bbdbb"
+    },
+    {
+      "relative_path": "datasets/simulation/phase1/uniform_n10000_s42_constant.jsonl",
+      "size_bytes": 5254696,
+      "sha256": "93ec3d30da27b9e5d0af9f1817f54c2071dbae88f0a3ffed9474ffc916f83641"
+    },
+    {
+      "relative_path": "datasets/simulation/phase1/uniform_n1000_s42_constant.jsonl",
+      "size_bytes": 525347,
+      "sha256": "0911112a096b374d640896792a1c5c269cc5d010c3fb87ce2bbad66a4136ced6"
+    },
+    {
+      "relative_path": "datasets/simulation/phase1/uniform_n5000_s42_constant.jsonl",
+      "size_bytes": 2626712,
+      "sha256": "ddcfbb1351f2638b9616392f026108c59aa155b5cb977c7167deb12f4575fb24"
+    },
+    {
+      "relative_path": "datasets/simulation/phase2/high_conflict_n10000_s42_constant.jsonl",
+      "size_bytes": 5272433,
+      "sha256": "619f86f5eb67a59da0236f1538da19aa308cd917239fbe32c4a4ab448a35e97f"
+    },
+    {
+      "relative_path": "datasets/simulation/phase2/hotspot_n10000_s42_constant.jsonl",
+      "size_bytes": 5254650,
+      "sha256": "e562a11bf1f03a949df4056c53fe21a8e9e729cadacc36e88e0d7d2ab3d3c36c"
+    },
+    {
+      "relative_path": "datasets/simulation/phase2/uniform_n10000_s42_constant.jsonl",
+      "size_bytes": 5254696,
+      "sha256": "93ec3d30da27b9e5d0af9f1817f54c2071dbae88f0a3ffed9474ffc916f83641"
+    },
+    {
+      "relative_path": "datasets/simulation/phase2/uniform_n1000_s42_constant.jsonl",
+      "size_bytes": 525347,
+      "sha256": "0911112a096b374d640896792a1c5c269cc5d010c3fb87ce2bbad66a4136ced6"
+    },
+    {
+      "relative_path": "datasets/simulation/phase2/uniform_n5000_s42_constant.jsonl",
+      "size_bytes": 2626712,
+      "sha256": "ddcfbb1351f2638b9616392f026108c59aa155b5cb977c7167deb12f4575fb24"
+    }
+  ]
+}

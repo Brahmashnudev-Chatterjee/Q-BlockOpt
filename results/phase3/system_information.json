@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-29T07:57:55.493168+00:00",
+  "os": "Windows-10-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+  "physical_cores": 4,
+  "logical_threads": 4,
+  "total_ram_gb": 7.89,
+  "available_ram_gb": 0.8,
+  "python_version": "3.11.9",
+  "python_executable": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\.venv\\Scripts\\python.exe",
+  "git_commit": "c03c2fabba1d5a4e280ce25619695f245a97ffe1",
+  "git_dirty": true,
+  "psutil_monitoring_note": "Process-level RSS and CPU times measured via psutil background sampling thread; cpu_utilisation_pct = (delta_cpu_time / elapsed_wall_s) * 100 (single-core saturation ~ 100%)."
+}

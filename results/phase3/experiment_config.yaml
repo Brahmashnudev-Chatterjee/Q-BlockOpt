@@ -1,0 +1,128 @@
+experiment:
+  name: Q-BlockOpt_Phase3_Parallel
+  groups:
+  - G1
+  - G2
+  - G3
+  - G2_G3
+  random_seeds:
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  pilot_seed: 99
+  pilot_volume: 2000
+  warmup_transactions: 100
+  interleave_order: true
+blockchain:
+  num_accounts: 1000
+  initial_balance: 1000000000
+  min_amount: 1
+  max_amount: 1000
+  transaction_fee: 10
+  default_capacity: 100
+  mempool_capacity: 200000
+  default_compression_level: 6
+parallel_defaults:
+  workers: 4
+  backend: thread
+  strategy: P1
+  scheduler: stage_based
+  chunk_size: 64
+  window_size: 500
+  worker_timeout_s: 30.0
+workload:
+  volumes:
+  - 1000
+  - 5000
+  - 10000
+  - 50000
+  - 100000
+  worker_counts:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 8
+  worker_scaling_volume: 10000
+  strategies:
+  - P0
+  - P1
+  - P2
+  - P3
+  profiles:
+  - uniform
+  - hotspot
+  - high_conflict
+  ablation_volume: 10000
+  chunk_sizes:
+  - 1
+  - 16
+  - 32
+  - 64
+  - 128
+  - 256
+  chunk_seeds:
+  - 42
+  - 43
+  - 44
+  scheduling_windows:
+  - 100
+  - 250
+  - 500
+  - 1000
+  - 5000
+  window_seeds:
+  - 42
+  - 43
+  - 44
+  target_conflict_levels_pct:
+  - 0
+  - 10
+  - 25
+  - 50
+  - 75
+  - 90
+  conflict_volume: 5000
+  conflict_seeds:
+  - 42
+  - 43
+  - 44
+  interaction_capacities:
+  - 100
+  - 250
+  - 500
+  interaction_volume: 10000
+  interaction_seeds:
+  - 42
+  - 43
+  - 44
+  fault_injection_volume: 500
+mode_b_simulation:
+  enabled: true
+  volume: 5000
+  arrival_patterns:
+  - constant
+  - bursty
+  arrival_rates_tps:
+  - 500.0
+  - 2000.0
+  - 5000.0
+  - 7500.0
+  - 10000.0
+  workers: 4
+  batch_capacity: 100
+  seeds:
+  - 42
+  - 43
+  - 44
+monitoring:
+  sample_interval_s: 0.05
+  export_tx_latency_seed: 42
+  record_per_tx_details: true
+paths:
+  output_dir: results/phase3
+  dataset_dir: datasets/simulation/phase3
+  graph_dir: results/phase3/graphs
+  checkpoint_dir: results/phase3/checkpoints

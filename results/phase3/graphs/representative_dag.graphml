@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d6" for="edge" attr.name="key" attr.type="string" />
+  <key id="d5" for="edge" attr.name="kind" attr.type="string" />
+  <key id="d4" for="node" attr.name="touches_fee_collector" attr.type="boolean" />
+  <key id="d3" for="node" attr.name="canonical_index" attr.type="long" />
+  <key id="d2" for="node" attr.name="receiver" attr.type="string" />
+  <key id="d1" for="node" attr.name="sender" attr.type="string" />
+  <key id="d0" for="node" attr.name="tx_id" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="0">
+      <data key="d0">738bfe027d484601237d2aed38562634ec27bb751942955b8b597ba91e73bf6e</data>
+      <data key="d1">0xd6c0ab8bc430738d5db6c323e22680ecfb3eb59b</data>
+      <data key="d2">0x588f44b7028b71de3257c7de86ead3e315378bb6</data>
+      <data key="d3">0</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="1">
+      <data key="d0">e5840773799bd60eabc1fa4cd4b413c7f3f6fcee4ecb5bc6808425665c4b3aa4</data>
+      <data key="d1">0x00ba2ec308ea4406642af3917654b15b0a6e59b9</data>
+      <data key="d2">0x9ef75f2ecde41849c41dc089f12ebc7db7362f4b</data>
+      <data key="d3">1</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="2">
+      <data key="d0">374f243b77b9bf2686e28b10a77b7b7bd14c0a083b086f28b3b792de973d73cb</data>
+      <data key="d1">0x53297b6b0b0f0ab395201eed199e845966edf0fa</data>
+      <data key="d2">0xa76362211c5fc6cb5d68bd798b08fde7f69d6173</data>
+      <data key="d3">2</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="3">
+      <data key="d0">8d4988505d2ff77d62fcf5ae405aa42b5f709ce3c10ce694738748df977789d0</data>
+      <data key="d1">0x8c56cd3194329abe005ee8d6e5c68a7d6b66d3bb</data>
+      <data key="d2">0x9548fe36be64e2c55ee7401ffc0fcd3a17aa3fc0</data>
+      <data key="d3">3</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="4">
+      <data key="d0">520dd5d9002256b0fd547a2cdd3ad55e0a7d22fe4f2758d932597cf64e02513c</data>
+      <data key="d1">0x968b9fd3c05ad78aad4b09b3c328e2d164213946</data>
+      <data key="d2">0xab1562330df981bbc5d9994ea59a630eb4206bbd</data>
+      <data key="d3">4</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="5">
+      <data key="d0">f439c8f582896feb8abe404901837b113957540ae2cbe0f479c1d99abf00a2f1</data>
+      <data key="d1">0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+      <data key="d2">0x080e041bdc4af253a4ce84178762d7deb4f4c335</data>
+      <data key="d3">5</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="6">
+      <data key="d0">0aa31747ae888096d11d183098b6d4cdd804d2aa057ec1c9a2ead6de1044c4af</data>
+      <data key="d1">0x890ebd5224ac9141c150a4cd38a4094af44d8718</data>
+      <data key="d2">0xf8bbe07d7d6f8c62742cf7d635fd88f5ae5f27b1</data>
+      <data key="d3">6</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="7">
+      <data key="d0">4326ace5782f2827a8f8e18868dac4d47c390f3df3fc16206df94cd80b4ab833</data>
+      <data key="d1">0x6f713dbeb73197b225be8aa3d58789d5501e3056</data>
+      <data key="d2">0x47ec53850cb326fdf62226b47bef7ee19ca6a59e</data>
+      <data key="d3">7</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="8">
+      <data key="d0">474f6e1a24ee66d0eafece1522a43ea399d2a7cde7a3343b0573989d5f144d73</data>
+      <data key="d1">0x4c791bb82a6c6703e05b4b939091a2ef3b1c57c3</data>
+      <data key="d2">0x7157b2937ceb561af932b02537149fa5d7fd2d80</data>
+      <data key="d3">8</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="9">
+      <data key="d0">15190ac5a538b30249a394bfbae991b66490f981f70696f8043b01d80529b706</data>
+      <data key="d1">0x050ea4f72ee64d70e1cd04d000d5bba5263046ce</data>
+      <data key="d2">0xb5083e02e546ff87bc67fd3a7c30b381d654d47f</data>
+      <data key="d3">9</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="10">
+      <data key="d0">58e1a37a0b323c1d37db48363242e1414f307a28aa09d6edd95a25e49cc6708e</data>
+      <data key="d1">0x080e041bdc4af253a4ce84178762d7deb4f4c335</data>
+      <data key="d2">0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+      <data key="d3">10</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="11">
+      <data key="d0">c8d5a6d37b657e68e289caa9c4a46598166ec536ad3116f2f1aa62ca58db5d68</data>
+      <data key="d1">0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+      <data key="d2">0x080e041bdc4af253a4ce84178762d7deb4f4c335</data>
+      <data key="d3">11</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="12">
+      <data key="d0">debd07134aecc4e576b903a5f3c5ebdfec65bc13cb5da67ab3fbaab80650106a</data>
+      <data key="d1">0x6697b36af6dffacaaebd5933dec6c42ba6c84581</data>
+      <data key="d2">0xb64fb1598d32bb81839733b3a583d1b54f3f1e68</data>
+      <data key="d3">12</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="13">
+      <data key="d0">a9d2e0a320df321dd3b9f39c7db73dfa514771e2d96766ef9ad29a3bd06b6baf</data>
+      <data key="d1">0xc4c4edbe764acfc8e6c66d3f27aa1dcb907e823c</data>
+      <data key="d2">0x86afffde8d37c8bb0a7431323fc1affac9100fea</data>
+      <data key="d3">13</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="14">
+      <data key="d0">956c857648141e642a28f550a5a567fcf86c3b662d79ecb832ea3e0ff7220eb4</data>
+      <data key="d1">0xa6011d61b70b6d4c2367d79fd159d16de34c8bb8</data>
+      <data key="d2">0x96b66780ec8e70ef4123a200b62900cf6d5536eb</data>
+      <data key="d3">14</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="15">
+      <data key="d0">cc1522812136aa2790f7def47c142d1eae31fc439a9a05adbce1cf2130776317</data>
+      <data key="d1">0x15047f4140b63e99666f7067aeeb0778dbd3083e</data>
+      <data key="d2">0xa6e7e1674e33245c63f2327b2e15d10a2a4ef991</data>
+      <data key="d3">15</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="16">
+      <data key="d0">4bd6671df743e3b79a6e496b4a3b2cc2509468ef9b4b02b9a1aea3dcbbcafbc8</data>
+      <data key="d1">0xd762c2d5a25c0edb80751d09197f74099f9b1d2e</data>
+      <data key="d2">0x2dfa109e219ad0f6a82520df24ae6d2ae9e0396e</data>
+      <data key="d3">16</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="17">
+      <data key="d0">75a0d6fe7e617aedc794b820f60b530b784051486caeb7c43bf05784b2338e0d</data>
+      <data key="d1">0xe8afbc3adb58db71d2cec3dbbba1732f46b4a3da</data>
+      <data key="d2">0x2ec7593d9b7de785e6c69bd9d99a509991fafcc9</data>
+      <data key="d3">17</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="18">
+      <data key="d0">24edb3c852977cfe3365878c6d78866409d01b004c3daa502f882183d44190af</data>
+      <data key="d1">0x080e041bdc4af253a4ce84178762d7deb4f4c335</data>
+      <data key="d2">0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+      <data key="d3">18</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="19">
+      <data key="d0">7ee746bb510324b6bf8140bd90b29fffe97443160c24939e83c7bc579de2dfe5</data>
+      <data key="d1">0xe01f052c009560a8d1e7b1e479a2cd034d39e760</data>
+      <data key="d2">0xb2ff6b9b9ade7054af726702646e95f5af80278d</data>
+      <data key="d3">19</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="20">
+      <data key="d0">0fb4445d4bb9e9041edec6e63195d676426fa4c3af16db2acb80ea60fb88922e</data>
+      <data key="d1">0x8f4fcc5a4a3f54c9d2594ccc7183adccda152bf6</data>
+      <data key="d2">0xaddde544c6ccc478d44731a366884b5977309587</data>
+      <data key="d3">20</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="21">
+      <data key="d0">ad789fd882aec44b89e35fafcbf6f96e12050256c3289015be26f883bbb2ae90</data>
+      <data key="d1">0x4a21c58a6f7129515c503d86c7ad0e3a045869da</data>
+      <data key="d2">0xccfa9f63e2ec7fedd2eec39de58604ca367dfee9</data>
+      <data key="d3">21</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="22">
+      <data key="d0">cc668ed78aed032bf12127f2ae28c6ff9fcbc5a395cd73b499fe3496c82e20cf</data>
+      <data key="d1">0xcbc97f046eb7a773236846193a6c4ca78aacf552</data>
+      <data key="d2">0x572758ac5ca7de936c3e332a5f726749a08e7b5c</data>
+      <data key="d3">22</data>
+      <data key="d4">False</data>
+    </node>
+    <node id="23">
+      <data key="d0">5c112805b543b1b1ac8e5f1712609bba6809a1ae3740b6ec15493fecd9a6bf90</data>
+      <data key="d1">0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+      <data key="d2">0x080e041bdc4af253a4ce84178762d7deb4f4c335</data>
+      <data key="d3">23</data>
+      <data key="d4">False</data>
+    </node>
+    <edge source="5" target="10">
+      <data key="d5">WAW</data>
+      <data key="d6">bal:0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+    </edge>
+    <edge source="5" target="11">
+      <data key="d5">WAW</data>
+      <data key="d6">nonce:0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+    </edge>
+    <edge source="10" target="11">
+      <data key="d5">WAW</data>
+      <data key="d6">bal:0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+    </edge>
+    <edge source="10" target="18">
+      <data key="d5">WAW</data>
+      <data key="d6">nonce:0x080e041bdc4af253a4ce84178762d7deb4f4c335</data>
+    </edge>
+    <edge source="11" target="18">
+      <data key="d5">WAW</data>
+      <data key="d6">bal:0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+    </edge>
+    <edge source="11" target="23">
+      <data key="d5">WAW</data>
+      <data key="d6">nonce:0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+    </edge>
+    <edge source="18" target="23">
+      <data key="d5">WAW</data>
+      <data key="d6">bal:0x6ff6fa5fc464beb9f95e6614abd52765bd6d8ec5</data>
+    </edge>
+  </graph>
+</graphml>
