@@ -1,0 +1,74 @@
+# Q-BlockOpt — Phase 5 Discrete Adaptive Action Space
+# Used to generate Dataset B (Configuration Action-Outcome Dataset)
+
+actions:
+  - action_id: "A0_SEQ_LOW"
+    label: "Low-overhead sequential"
+    batch_capacity: 50
+    workers: 1
+    strategy: "P0"
+    compression_level: 0
+    gossip_fanout: 2
+    message_batch_size: 10
+  - action_id: "A1_BAL_P1_Z1"
+    label: "Balanced L2 + P1 (w=2, zlib-1)"
+    batch_capacity: 100
+    workers: 2
+    strategy: "P1"
+    compression_level: 1
+    gossip_fanout: 3
+    message_batch_size: 25
+  - action_id: "A2_BAL_P1_Z6"
+    label: "Balanced L2 + P1 (w=4, zlib-6)"
+    batch_capacity: 100
+    workers: 4
+    strategy: "P1"
+    compression_level: 6
+    gossip_fanout: 3
+    message_batch_size: 25
+  - action_id: "A3_HIGH_P1_Z1"
+    label: "High-throughput batch (250, w=4, zlib-1)"
+    batch_capacity: 250
+    workers: 4
+    strategy: "P1"
+    compression_level: 1
+    gossip_fanout: 3
+    message_batch_size: 25
+  - action_id: "A4_HIGH_P1_Z6"
+    label: "High-throughput compressed (250, w=4, zlib-6)"
+    batch_capacity: 250
+    workers: 4
+    strategy: "P1"
+    compression_level: 6
+    gossip_fanout: 5
+    message_batch_size: 50
+  - action_id: "A5_MAX_BATCH_Z9"
+    label: "Max compression & batch (500, w=4, zlib-9)"
+    batch_capacity: 500
+    workers: 4
+    strategy: "P1"
+    compression_level: 9
+    gossip_fanout: 2
+    message_batch_size: 50
+  - action_id: "A6_PAR_STATE_P3"
+    label: "Parallel state ablation (100, w=4, P3)"
+    batch_capacity: 100
+    workers: 4
+    strategy: "P3"
+    compression_level: 6
+    gossip_fanout: 3
+    message_batch_size: 25
+  - action_id: "A7_NO_L2_PAR_P1"
+    label: "Direct L1 parallel P1 (w=4, uncompressed)"
+    batch_capacity: 100
+    workers: 4
+    strategy: "P1"
+    compression_level: 0
+    gossip_fanout: 3
+    message_batch_size: 10
+
+objective_weights:
+  throughput: 0.35
+  latency: 0.30
+  traffic: 0.20
+  delivery: 0.15

@@ -62,6 +62,7 @@ results/*
 !results/phase2/
 !results/phase3/
 !results/phase4/
+!results/phase5/
 results/logs/*
 !results/logs/.gitkeep
 !results/phase0/**
@@ -69,6 +70,7 @@ results/logs/*
 !results/phase2/**
 !results/phase3/**
 !results/phase4/**
+!results/phase5/**
 results/phase1/logs/*.log
 results/phase1/raw/transaction_latency.csv
 results/phase2/logs/*.log
@@ -78,3 +80,4 @@ results/phase3/logs/*.log
 results/phase3/checkpoints/*.csv
 results/phase4/logs/*.log
 results/phase4/checkpoints/*.csv
+results/phase5/logs/*.log

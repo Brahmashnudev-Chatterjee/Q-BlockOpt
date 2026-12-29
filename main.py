@@ -128,7 +128,19 @@ def _cmd_analyse(args: argparse.Namespace) -> int:
 
         generate_phase4_figures(PROJECT_ROOT / "results" / "phase4")
         return 0
+    if args.phase == 5:
+        from experiments.visualisation_phase5 import generate_phase5_figures
+
+        generate_phase5_figures()
+        return 0
     return 1
+
+
+def _cmd_dataset(args: argparse.Namespace) -> int:
+    from experiments.benchmark_phase5 import run_phase5_pipeline
+
+    run_phase5_pipeline(quick=bool(args.quick))
+    return 0
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
@@ -149,6 +161,23 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         ml_ok = (PROJECT_ROOT / "datasets" / "simulation" / "phase4" / "ml_observation_windows.csv").exists()
         ok = bool(rj.get("all_states_equal") and rj.get("all_fault_checks_passed") and len(pngs) >= 22 and ml_ok)
         print(json.dumps({"phase": 4, "validation_passed": ok, "all_states_equal": rj.get("all_states_equal"), "all_fault_checks_passed": rj.get("all_fault_checks_passed"), "figure_png_count": len(pngs), "figure_pdf_count": len(pdfs), "ml_features_logged": ml_ok}, indent=2))
+        return 0 if ok else 1
+    if args.phase == 5:
+        p5 = PROJECT_ROOT / "results" / "phase5"
+        rj_path = p5 / "aggregated" / "phase5_results.json"
+        if not rj_path.exists():
+            print("Missing phase5_results.json", file=sys.stderr)
+            return 1
+        rj = json.loads(rj_path.read_text(encoding="utf-8"))
+        pngs = list((p5 / "figures").glob("*.png"))
+        ok = bool(
+            rj["validation"]["congestion"]["valid"]
+            and rj["validation"]["action_outcome"]["valid"]
+            and rj["leakage"]["leakage_free"]
+            and len(pngs) >= 10
+            and not rj["ml_training_performed"]
+        )
+        print(json.dumps({"phase": 5, "validation_passed": ok, "congestion_rows": rj["quality"]["congestion_rows"], "action_outcome_rows": rj["quality"]["action_outcome_rows"], "leakage_free": rj["leakage"]["leakage_free"], "figure_png_count": len(pngs)}, indent=2))
         return 0 if ok else 1
     return 1
 
@@ -213,6 +242,11 @@ def build_parser() -> argparse.ArgumentParser:
     pc = sub.add_parser("compare", help="Print paired group comparisons.")
     pc.add_argument("--groups", nargs="+", required=True)
     pc.set_defaults(func=_cmd_compare)
+
+    pd_cmd = sub.add_parser("dataset", help="Generate Phase 5 ML/QML datasets (no training).")
+    pd_cmd.add_argument("--phase", type=int, default=5)
+    pd_cmd.add_argument("--quick", action="store_true")
+    pd_cmd.set_defaults(func=_cmd_dataset)
     return parser
 
 

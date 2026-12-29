@@ -1,0 +1,99 @@
+{
+  "congestion_rows": 10980,
+  "action_outcome_rows": 30240,
+  "unique_scenarios": 180,
+  "unique_runs": 180,
+  "class_distribution": {
+    "high": 4167,
+    "low": 3466,
+    "moderate": 3347
+  },
+  "class_distribution_pct": {
+    "high": 37.95,
+    "low": 31.57,
+    "moderate": 30.48
+  },
+  "split_row_counts": {
+    "train": 6832,
+    "val": 1464,
+    "test": 1464,
+    "pilot": 610,
+    "ood_test": 610
+  },
+  "split_class_distribution": {
+    "ood_test": {
+      "high": 610
+    },
+    "pilot": {
+      "high": 218,
+      "moderate": 209,
+      "low": 183
+    },
+    "test": {
+      "high": 547,
+      "low": 507,
+      "moderate": 410
+    },
+    "train": {
+      "low": 2278,
+      "high": 2278,
+      "moderate": 2276
+    },
+    "val": {
+      "high": 514,
+      "low": 498,
+      "moderate": 452
+    }
+  },
+  "primary_feature_summary": {
+    "transaction_arrival_rate": {
+      "min": 50.7055,
+      "median": 2275.0,
+      "mean": 4466.9244,
+      "max": 53100.0,
+      "std": 5531.9344,
+      "nulls": 0
+    },
+    "mempool_size": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 26626.5197,
+      "max": 715778.0,
+      "std": 84946.8823,
+      "nulls": 0
+    },
+    "network_latency_ms": {
+      "min": 3.8791,
+      "median": 47.0409,
+      "mean": 75.7172,
+      "max": 381.3504,
+      "std": 78.0593,
+      "nulls": 0
+    },
+    "conflict_ratio": {
+      "min": 0.0,
+      "median": 0.4802,
+      "mean": 0.4421,
+      "max": 0.98,
+      "std": 0.3308,
+      "nulls": 0
+    },
+    "cpu_utilisation": {
+      "min": 5.0,
+      "median": 29.3744,
+      "mean": 46.6738,
+      "max": 100.0,
+      "std": 39.6732,
+      "nulls": 0
+    },
+    "bandwidth_utilisation": {
+      "min": 0.0001,
+      "median": 0.0151,
+      "mean": 0.0415,
+      "max": 0.8851,
+      "std": 0.1082,
+      "nulls": 0
+    }
+  },
+  "pareto_optimal_action_count": 15153
+}

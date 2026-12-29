@@ -1,0 +1,18 @@
+# Q-BlockOpt — Phase 5 Future Congestion Labelling Policy
+# Thresholds are fit strictly from the TRAIN split ONLY (never validation/test/OOD!).
+# Labels represent congestion in the FUTURE target horizon [t_end, t_end + horizon_s]
+# measured from queue growth and transaction waiting times.
+
+classes:
+  - "low"
+  - "moderate"
+  - "high"
+
+primary_method: "train_quantile_composite"
+composite_weights:
+  future_wait_time_ms: 0.60
+  future_queue_growth_norm: 0.40
+
+fallback_thresholds:
+  low_max: 0.33
+  high_min: 0.67

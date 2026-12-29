@@ -1,12 +1,13 @@
-"""Q-BlockOpt | Blockchain Research Laboratory — Streamlit Dashboard (Phases 1–4).
+"""Q-BlockOpt | Blockchain Research Laboratory — Streamlit Dashboard (Phases 1–5).
 
-Preserves ALL Phase 1, Phase 2, and Phase 3 pages and adds Phase 4 Network
-Communication Optimisation, Topology Explorer, Gossip Trace, Congestion,
-Bandwidth, Reliability, Six-Group Comparison, and Future ML Feature Monitor.
+Preserves ALL Phase 1, Phase 2, Phase 3, and Phase 4 pages and adds Phase 5
+ML Dataset Explorer and Action-Outcome Pareto Viewer. No ML/QML models are
+trained yet (Phase 6).
 """
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import networkx as nx
@@ -20,6 +21,8 @@ P1_DIR = PROJECT_ROOT / "results" / "phase1"
 P2_DIR = PROJECT_ROOT / "results" / "phase2"
 P3_DIR = PROJECT_ROOT / "results" / "phase3"
 P4_DIR = PROJECT_ROOT / "results" / "phase4"
+P5_DIR = PROJECT_ROOT / "results" / "phase5"
+P5_PROC_DIR = PROJECT_ROOT / "datasets" / "processed" / "phase5"
 ML_WIN_PATH = PROJECT_ROOT / "datasets" / "simulation" / "phase4" / "ml_observation_windows.csv"
 
 CUSTOM_CSS = """
@@ -42,17 +45,18 @@ def _page_overview() -> None:
     st.title("Q-BlockOpt | Blockchain Research Laboratory")
     st.caption("Quantum Machine Learning-Based Optimisation of Blockchain Transaction Processing.")
     c1, c2, c3, c4 = st.columns(4)
-    c1.markdown(_kpi("Completed Phases", "0–4", "G1, G2, G3, G2_G3, G4, G5"), unsafe_allow_html=True)
+    c1.markdown(_kpi("Completed Phases", "0–5", "G1–G5 + Phase 5 datasets"), unsafe_allow_html=True)
     c2.markdown(_kpi("Network Protocols", "N0–N4", "SimPy P2P overlay"), unsafe_allow_html=True)
-    c3.markdown(_kpi("ML Features", "Logged", "6 primary QML inputs (causal)"), unsafe_allow_html=True)
-    c4.markdown(_kpi("Phases 5–7", "Planned", "No ML/QML trained yet"), unsafe_allow_html=True)
+    c3.markdown(_kpi("ML Datasets", "Ready", "Congestion + Action-Outcome"), unsafe_allow_html=True)
+    c4.markdown(_kpi("Phases 6–7", "Planned", "No ML/QML trained yet"), unsafe_allow_html=True)
     st.dataframe(pd.DataFrame([
         {"Phase": "0", "Scope": "Python 3.11 + PennyLane + Qiskit + SimPy + NX", "Status": "Completed"},
         {"Phase": "1 (G1)", "Scope": "Sequential Blockchain Baseline", "Status": "Completed (v2)"},
         {"Phase": "2 (G2)", "Scope": "Layer 2 Rollup-Inspired Batching & Compression", "Status": "Completed (audited)"},
         {"Phase": "3 (G3/G2_G3)", "Scope": "Dependency-Aware Parallel Execution", "Status": "Completed (v2)"},
-        {"Phase": "4 (G4/G5)", "Scope": "P2P Network Communication & Combined Stack", "Status": "Active"},
-        {"Phase": "5–7", "Scope": "ML Dataset, Classical ML, VQC/QSVM, Controller", "Status": "Planned"},
+        {"Phase": "4 (G4/G5)", "Scope": "P2P Network Communication & Combined Stack", "Status": "Completed (v2)"},
+        {"Phase": "5 (Datasets)", "Scope": "ML Dataset Generation, Labelling & Preprocessing", "Status": "Active"},
+        {"Phase": "6–7", "Scope": "Classical ML, 6-Qubit VQC/QSVM, Adaptive Controller", "Status": "Planned"},
     ]), use_container_width=True, hide_index=True)
 
 
@@ -191,10 +195,95 @@ def _csv_viewer(title: str, path: Path) -> None:
     st.dataframe(pd.read_csv(path).head(200), use_container_width=True, hide_index=True) if path.exists() else st.warning(f"Missing {path.name}")
 
 
+def _page_phase5_ml_explorer() -> None:
+    st.header("Phase 5 ML Dataset Explorer (SIMULATED & Calibrated)")
+    st.info("No ML/QML models trained yet (Phase 6). All thresholds and scalers are fit strictly on the **TRAIN** split.")
+    cong_path = P5_PROC_DIR / "congestion_dataset.csv"
+    qual_path = P5_DIR / "aggregated" / "dataset_quality.json"
+    if not cong_path.exists():
+        st.warning("No Phase 5 congestion_dataset.csv found. Run `python main.py dataset --phase 5`.")
+        return
+    df = pd.read_csv(cong_path)
+    if qual_path.exists():
+        q = json.loads(qual_path.read_text(encoding="utf-8"))
+        c1, c2, c3, c4 = st.columns(4)
+        c1.markdown(_kpi("Dataset A Rows", f"{q['congestion_rows']:,}", "Congestion prediction"), unsafe_allow_html=True)
+        c2.markdown(_kpi("Dataset B Rows", f"{q['action_outcome_rows']:,}", "Action-outcome records"), unsafe_allow_html=True)
+        c3.markdown(_kpi("Unique Scenarios", f"{q['unique_scenarios']}", "Scenario-disjoint splits"), unsafe_allow_html=True)
+        c4.markdown(_kpi("Pareto Actions", f"{q['pareto_optimal_action_count']:,}", "Non-dominated rows"), unsafe_allow_html=True)
+    cls_counts = (
+        df.groupby(["split", "future_congestion_level"], as_index=False)
+        .size()
+        .rename(columns={"size": "count"})
+    )
+    st.plotly_chart(
+        px.bar(
+            cls_counts,
+            x="split",
+            y="count",
+            color="future_congestion_level",
+            barmode="stack",
+            title="Future Congestion Class Distribution Across Disjoint Splits",
+            color_discrete_map={"low": "#2EC4B6", "moderate": "#FF9F1C", "high": "#FF595E"},
+            template="plotly_dark",
+        ),
+        use_container_width=True,
+    )
+    st.dataframe(df.head(250), use_container_width=True, hide_index=True)
+    st.download_button(
+        "Export Congestion Dataset CSV",
+        df.to_csv(index=False).encode("utf-8"),
+        "congestion_dataset.csv",
+        "text/csv",
+    )
+
+
+def _page_phase5_pareto() -> None:
+    st.header("Action-Outcome Pareto Viewer (SIMULATED & Calibrated)")
+    st.info("No ML/QML models trained yet (Phase 6). Counterfactual actions evaluated on matched states using calibrated Phase 3/4 physics.")
+    act_path = P5_PROC_DIR / "action_outcome_dataset.csv"
+    if not act_path.exists():
+        st.warning("No Phase 5 action_outcome_dataset.csv found. Run `python main.py dataset --phase 5`.")
+        return
+    df = pd.read_csv(act_path)
+    samp = df.sample(min(3000, len(df)), random_state=42)
+    st.plotly_chart(
+        px.scatter(
+            samp,
+            x="outcome_latency_ms",
+            y="outcome_tps",
+            color="is_pareto_optimal",
+            hover_data=["action_id", "outcome_traffic_bytes", "outcome_delivery_ratio", "objective_score"],
+            title="Action-Outcome Throughput vs Latency (Pareto Frontier Sample)",
+            color_discrete_map={True: "#2EC4B6", False: "#6c757d"},
+            template="plotly_dark",
+        ),
+        use_container_width=True,
+    )
+    st.plotly_chart(
+        px.box(
+            df,
+            x="action_id",
+            y="objective_score",
+            title="Multi-Objective Utility Score by Discrete Action",
+            template="plotly_dark",
+            color_discrete_sequence=["#00D4FF"],
+        ),
+        use_container_width=True,
+    )
+    st.dataframe(df.head(250), use_container_width=True, hide_index=True)
+    st.download_button(
+        "Export Action-Outcome Dataset CSV",
+        df.to_csv(index=False).encode("utf-8"),
+        "action_outcome_dataset.csv",
+        "text/csv",
+    )
+
+
 def _page_figures() -> None:
     st.header("Publication Figures Gallery")
-    choice = st.radio("Phase", ["Phase 4", "Phase 3", "Phase 2", "Phase 1"], horizontal=True)
-    fmap = {"Phase 4": P4_DIR, "Phase 3": P3_DIR, "Phase 2": P2_DIR, "Phase 1": P1_DIR}
+    choice = st.radio("Phase", ["Phase 5", "Phase 4", "Phase 3", "Phase 2", "Phase 1"], horizontal=True)
+    fmap = {"Phase 5": P5_DIR, "Phase 4": P4_DIR, "Phase 3": P3_DIR, "Phase 2": P2_DIR, "Phase 1": P1_DIR}
     pngs = sorted((fmap[choice] / "figures").glob("*.png"))
     cols = st.columns(2)
     for i, p in enumerate(pngs):
@@ -205,9 +294,11 @@ def main() -> None:
     st.set_page_config(page_title="Q-BlockOpt | Blockchain Research Laboratory", layout="wide")
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
     st.sidebar.title("Q-BlockOpt Lab")
-    st.sidebar.caption("Phases 1–4 · G1–G5")
+    st.sidebar.caption("Phases 1–5 · G1–G5 & ML Datasets")
     pages = {
         "Overview": _page_overview,
+        "Phase 5 ML Dataset Explorer": _page_phase5_ml_explorer,
+        "Action-Outcome Pareto Viewer": _page_phase5_pareto,
         "Network Communication Lab": _page_network_lab,
         "Network Topology Explorer": _page_topology,
         "Gossip Propagation Visualisation": _page_gossip_trace,

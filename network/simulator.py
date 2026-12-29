@@ -91,6 +91,7 @@ class P2PNetworkSimulator:
         self.message_trace: list[dict[str, Any]] = []
         self.queue_trace: list[dict[str, Any]] = []
         self.feature_windows: list[dict[str, Any]] = []
+        self.effective_fanouts: list[int] = []
         self._event_count = 0
 
         # Message batching buffers per (src, dst) for N3 / N4
@@ -103,19 +104,24 @@ class P2PNetworkSimulator:
         if not eligible:
             return []
         proto = self.config.protocol
+        targets: list[int]
         if proto == NetworkProtocol.N0:
-            return select_flooding_targets(sender.peers, incoming_from)
-        if proto == NetworkProtocol.N1 or proto == NetworkProtocol.N3:
-            return select_gossip_targets(eligible, self.config.fanout, self.rng)
-        if proto == NetworkProtocol.N2:
-            return select_peers_n2(sender, eligible, self.peers, self.config.fanout, self.rng)
-        if proto == NetworkProtocol.N4:
-            # Combined: latency/congestion-aware selection with adaptive fanout cap
+            targets = select_flooding_targets(sender.peers, incoming_from)
+        elif proto == NetworkProtocol.N1 or proto == NetworkProtocol.N3:
+            targets = select_gossip_targets(eligible, self.config.fanout, self.rng)
+        elif proto == NetworkProtocol.N2:
+            targets = select_peers_n2(sender, eligible, self.peers, self.config.fanout, self.rng)
+        elif proto == NetworkProtocol.N4:
             eff_fanout = self.config.fanout
             if sender.out_queue.occupancy_ratio > 0.65:
                 eff_fanout = max(2, eff_fanout - 1)
-            return select_peers_n2(sender, eligible, self.peers, eff_fanout, self.rng)
-        return select_flooding_targets(sender.peers, incoming_from)
+            targets = select_peers_n2(sender, eligible, self.peers, eff_fanout, self.rng)
+        else:
+            targets = select_flooding_targets(sender.peers, incoming_from)
+        # Verify effective fanout never exceeds eligible peer degree!
+        assert len(targets) <= len(eligible)
+        self.effective_fanouts.append(len(targets))
+        return targets
 
     def _send_wire(self, msg: NetworkMessage, src: int, dst: int, record_trace: bool) -> Any:
         if self._event_count >= self.config.max_events or self.env.now >= self.config.max_sim_time_s:
@@ -369,6 +375,9 @@ class P2PNetworkSimulator:
             "delay_max_ms": self.config.delay_max_ms,
             "loss_prob": self.config.loss_prob,
             "fanout": self.config.fanout,
+            "requested_fanout": self.config.fanout,
+            "mean_effective_fanout": round(float(np.mean(self.effective_fanouts)), 4) if self.effective_fanouts else None,
+            "max_effective_fanout": int(max(self.effective_fanouts)) if self.effective_fanouts else None,
             "message_batch_size": self.config.message_batch_size,
             "message_batch_wait_ms": self.config.message_batch_wait_ms,
             "seed": self.config.seed,

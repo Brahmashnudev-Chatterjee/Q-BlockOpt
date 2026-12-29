@@ -1,0 +1,4 @@
+requested_fanout,mean_effective_fanout,delivery_ratio,mean_propagation_ms,total_transmitted_bytes
+2,1.9881,0.831579,243.3491,5030536
+3,2.7949,0.973684,193.1915,8208200
+4,3.05,1.0,190.1268,9188312

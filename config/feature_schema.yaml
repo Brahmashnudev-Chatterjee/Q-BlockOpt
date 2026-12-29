@@ -1,0 +1,69 @@
+# Q-BlockOpt — Phase 5 Canonical Feature Schema
+# All input features MUST be observable by prediction_time (window_end_s).
+# NO future-horizon fields may appear in model inputs.
+
+primary_qml_features:
+  - name: "transaction_arrival_rate"
+    dtype: "float"
+    unit: "tps"
+    description: "Incoming transactions per second observed inside [window_start_s, window_end_s)"
+  - name: "mempool_size"
+    dtype: "int"
+    unit: "transactions"
+    description: "Pending transactions queued at prediction_time"
+  - name: "network_latency_ms"
+    dtype: "float"
+    unit: "ms"
+    description: "Observed mean one-way/propagation network latency inside current window"
+  - name: "conflict_ratio"
+    dtype: "float"
+    unit: "ratio"
+    description: "Measured fraction of conflicting transactions (in_degree > 0 / N)"
+  - name: "cpu_utilisation"
+    dtype: "float"
+    unit: "percent"
+    description: "Estimated/measured CPU load across active worker cores (0-100%)"
+  - name: "bandwidth_utilisation"
+    dtype: "float"
+    unit: "ratio"
+    description: "Observed transmitted bits / available link capacity over current window"
+
+auxiliary_features:
+  - "batch_occupancy_ratio"
+  - "compression_ratio"
+  - "worker_utilisation"
+  - "network_queue_depth"
+  - "message_loss_ratio"
+  - "delivery_coverage"
+  - "arrival_rate_delta"
+  - "mempool_growth_rate"
+  - "avg_degree"
+  - "node_count"
+  - "bandwidth_mbps"
+  - "base_delay_ms"
+
+identifiers:
+  - "scenario_id"
+  - "run_id"
+  - "window_id"
+  - "split"
+  - "window_start_s"
+  - "window_end_s"
+  - "prediction_time_s"
+  - "target_horizon_start_s"
+  - "target_horizon_end_s"
+  - "window_duration_s"
+  - "current_config_id"
+
+targets:
+  congestion_dataset:
+    - "future_congestion_level"     # Categorical: low, moderate, high
+    - "future_queue_growth"         # Numeric future outcome (NOT an input feature!)
+    - "future_wait_time_ms"         # Numeric future outcome (NOT an input feature!)
+  action_outcome_dataset:
+    - "outcome_tps"
+    - "outcome_latency_ms"
+    - "outcome_traffic_bytes"
+    - "outcome_delivery_ratio"
+    - "objective_score"
+    - "is_pareto_optimal"

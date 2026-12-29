@@ -1,0 +1,131 @@
+{
+  "congestion_thresholds_train_only": {
+    "wait_scale": 5325.56933,
+    "growth_scale": 1464.8,
+    "low_max": 0.000686,
+    "high_min": 0.0055,
+    "w_wait": 0.6,
+    "w_growth": 0.4
+  },
+  "classical_scaler_train_only": {
+    "feature_cols": [
+      "transaction_arrival_rate",
+      "mempool_size",
+      "network_latency_ms",
+      "conflict_ratio",
+      "cpu_utilisation",
+      "bandwidth_utilisation",
+      "batch_occupancy_ratio",
+      "compression_ratio",
+      "worker_utilisation",
+      "network_queue_depth",
+      "message_loss_ratio",
+      "delivery_coverage",
+      "arrival_rate_delta",
+      "mempool_growth_rate",
+      "avg_degree",
+      "node_count",
+      "bandwidth_mbps",
+      "base_delay_ms"
+    ],
+    "mean": [
+      3725.465293,
+      12602.55079,
+      66.57492,
+      0.422815,
+      42.788354,
+      0.023286,
+      0.696774,
+      2.811204,
+      0.409295,
+      0.0,
+      0.015283,
+      0.993123,
+      2.372378,
+      315.312354,
+      12.446429,
+      36.473214,
+      31.303571,
+      65.178571
+    ],
+    "scale": [
+      4289.498523,
+      36889.546092,
+      69.892273,
+      0.329976,
+      38.431125,
+      0.033541,
+      0.380092,
+      0.371899,
+      0.370398,
+      1.0,
+      0.020536,
+      0.009241,
+      1774.723506,
+      2337.948429,
+      18.088986,
+      35.061415,
+      35.644034,
+      68.890858
+    ]
+  },
+  "quantum_angle_scaler_train_only": {
+    "n_qubits": 6,
+    "encoding": "AngleEmbedding(rotation='Y')",
+    "feature_cols": [
+      "transaction_arrival_rate",
+      "mempool_size",
+      "network_latency_ms",
+      "conflict_ratio",
+      "cpu_utilisation",
+      "bandwidth_utilisation"
+    ],
+    "data_min": [
+      117.624058,
+      0.0,
+      4.683537,
+      0.0,
+      5.0,
+      0.000127
+    ],
+    "data_max": [
+      19000.0,
+      196253.76,
+      240.541618,
+      0.93819,
+      100.0,
+      0.159566
+    ],
+    "angle_range": [
+      0.0,
+      3.141593
+    ]
+  },
+  "quantum_split_ranges": {
+    "ood_test": {
+      "rows": 610,
+      "q_min": 0.0319,
+      "q_max": 3.1416
+    },
+    "pilot": {
+      "rows": 610,
+      "q_min": 0.0,
+      "q_max": 3.1416
+    },
+    "test": {
+      "rows": 1464,
+      "q_min": 0.0,
+      "q_max": 3.1416
+    },
+    "train": {
+      "rows": 6832,
+      "q_min": 0.0,
+      "q_max": 3.1416
+    },
+    "val": {
+      "rows": 1464,
+      "q_min": 0.0,
+      "q_max": 3.1416
+    }
+  }
+}
