@@ -1,0 +1,154 @@
+{
+  "timestamp_utc": "2026-12-29T06:24:08.692535+00:00",
+  "seed": 42,
+  "checks": {
+    "python_runtime": {
+      "passed": true,
+      "python_version": "3.11.9",
+      "executable": "C:\\Users\\User\\.gemini\\antigravity\\scratch\\Q-BlockOpt\\.venv\\Scripts\\python.exe",
+      "architecture_bits": 64,
+      "platform": "Windows-10-10.0.26200-SP0"
+    },
+    "dependencies": {
+      "passed": true,
+      "count": 19,
+      "versions": {
+        "numpy": "2.4.6",
+        "pandas": "3.1.2",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "networkx": "3.6.1",
+        "simpy": "4.1.2",
+        "pennylane": "0.45.1",
+        "qiskit": "2.6.3",
+        "qiskit-aer": "0.18.4",
+        "torch": "2.16.0+cpu",
+        "streamlit": "1.69.0",
+        "plotly": "7.3.0",
+        "pytest": "9.2.0",
+        "pytest-cov": "7.1.0",
+        "jupyterlab": "4.7.0",
+        "sqlalchemy": "2.1.10",
+        "pyyaml": "6.0.5"
+      },
+      "errors": {}
+    },
+    "pennylane_vqc": {
+      "passed": true,
+      "device": "default.qubit",
+      "n_qubits": 6,
+      "n_layers": 3,
+      "sample_inputs": [
+        0.2,
+        0.5,
+        0.7,
+        0.3,
+        0.8,
+        0.4
+      ],
+      "expectation_values": [
+        -0.226722,
+        -0.119041,
+        -0.077107,
+        0.25878,
+        -0.075649,
+        0.161088
+      ],
+      "elapsed_ms": 12.2
+    },
+    "qiskit_aer": {
+      "passed": true,
+      "simulator": "AerSimulator",
+      "n_qubits": 6,
+      "circuit_depth": 7,
+      "shots": 1024,
+      "total_shots_returned": 1024,
+      "unique_bitstrings": 20,
+      "top_5_counts": {
+        "000000": 699,
+        "110000": 124,
+        "111100": 78,
+        "111110": 32,
+        "100000": 23
+      },
+      "elapsed_ms": 8.892
+    },
+    "pytorch_cpu": {
+      "passed": true,
+      "device": "cpu",
+      "cuda_available": false,
+      "output_shape": [
+        4,
+        3
+      ],
+      "loss": 3.40055,
+      "grad_norm": 1.494249,
+      "num_threads": 4
+    },
+    "simpy": {
+      "passed": true,
+      "events_processed": 5,
+      "final_sim_time": 2.5,
+      "events": [
+        [
+          "T1",
+          0.5
+        ],
+        [
+          "T2",
+          1.0
+        ],
+        [
+          "T3",
+          1.5
+        ],
+        [
+          "T4",
+          2.0
+        ],
+        [
+          "T5",
+          2.5
+        ]
+      ]
+    },
+    "networkx_dag": {
+      "passed": true,
+      "is_dag": true,
+      "execution_stages": [
+        [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        [
+          "T4",
+          "T5"
+        ]
+      ]
+    },
+    "multiprocessing": {
+      "passed": true,
+      "inputs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "results": [
+        1,
+        4,
+        9,
+        16,
+        25,
+        36
+      ],
+      "elapsed_ms": 270.3
+    }
+  },
+  "overall_passed": true
+}

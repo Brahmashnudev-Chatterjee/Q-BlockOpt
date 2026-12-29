@@ -1,0 +1,70 @@
+experiment:
+  name: Q-BlockOpt_Phase1_G1_Baseline
+  group: G1
+  description: Conventional single-node sequential account-based blockchain baseline
+  random_seeds:
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  repetitions: 5
+  warmup_transactions: 100
+blockchain:
+  num_accounts: 1000
+  initial_balance: 1000000000
+  min_amount: 1
+  max_amount: 1000
+  transaction_fee: 10
+  block_capacity: 100
+  block_capacity_sensitivity:
+  - 50
+  - 100
+  - 250
+  - 500
+  mempool_capacity: 200000
+workload:
+  default_profile: uniform
+  transaction_volumes:
+  - 1000
+  - 5000
+  - 10000
+  - 50000
+  - 100000
+  profiles:
+  - uniform
+  - hotspot
+  - high_conflict
+  profile_comparison_volume: 10000
+  sensitivity_volume: 10000
+  invalid_workload_volume: 1000
+  arrival_rate_tps: 2000.0
+  arrival_pattern: constant
+  hotspot_fraction: 0.1
+  hotspot_tx_share: 0.8
+  high_conflict_accounts: 10
+  invalid_ratios:
+    invalid_signature: 0.05
+    insufficient_balance: 0.05
+    invalid_nonce: 0.05
+    duplicate_tx: 0.05
+  persist_workloads: true
+  persist_max_volume: 10000
+mode_b_simulation:
+  enabled: true
+  volume: 10000
+  arrival_rates_tps:
+  - 500.0
+  - 2000.0
+  - 5000.0
+  arrival_patterns:
+  - constant
+  - bursty
+  seed: 42
+monitoring:
+  sample_interval_s: 0.05
+  save_latency_seed: 42
+paths:
+  output_dir: results/phase1
+  dataset_dir: datasets/simulation/phase1
+  logging_level: INFO

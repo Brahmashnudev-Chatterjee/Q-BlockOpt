@@ -1,0 +1,64 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# IDE & editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables & secrets
+.env
+*.pem
+*.key
+
+# Large generated datasets & transient artifacts
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+datasets/simulation/*
+!datasets/simulation/.gitkeep
+!datasets/simulation/phase1/
+datasets/simulation/phase1/*.jsonl
+!datasets/simulation/phase1/workload_manifest.json
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated experiment outputs (keep Phase 0 & Phase 1 tracked outputs)
+results/*
+!results/logs/
+!results/phase0/
+!results/phase1/
+results/logs/*
+!results/logs/.gitkeep
+!results/phase0/**
+!results/phase1/**
+results/phase1/logs/*.log
+results/phase1/raw/transaction_latency.csv
